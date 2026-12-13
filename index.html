@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#161b21" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="description" content="A free, open-source YouTube Music player for Android, iOS, Windows, macOS, and Linux. No ads, background play, synced lyrics, offline downloads, and casting." />
+  <meta property="og:title" content="NimbleTune · Music without the noise" />
+  <meta property="og:description" content="A free, open-source YouTube Music player for Android, iOS, Windows, macOS, and Linux. No ads, background play, synced lyrics, offline downloads, and casting." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NimbleTune" />
+  <meta property="og:url" content="https://github.com/gumlaybeg/NimbleTune" />
+  <title>NimbleTune · Music without the noise</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='%230c5242'/%3E%3Cpath d='M23 44V22.5c0-1.9 1.3-3.5 3.2-3.9l17-3.5c2.5-.5 4.8 1.4 4.8 4v18.4' fill='none' stroke='%236ee7c8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 27.5l25-5' fill='none' stroke='%23ffd166' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='44' r='6' fill='%236ee7c8'/%3E%3Ccircle cx='44' cy='38' r='6' fill='%236ee7c8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..850&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NimbleTune",
+    "url": "https://github.com/gumlaybeg/NimbleTune",
+    "description": "A free, open-source YouTube Music player for Android, iOS, Windows, macOS, and Linux. No ads, background play, synced lyrics, offline downloads, and casting.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Android, iOS, Windows, macOS, Linux",
+    "installUrl": "https://github.com/gumlaybeg/NimbleTune/releases/latest",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://github.com/gumlaybeg/NimbleTune/blob/main/LICENSE",
+    "author": { "@type": "Person", "name": "gumlaybeg", "url": "https://github.com/gumlaybeg" },
+    "sameAs": "https://github.com/gumlaybeg/NimbleTune"
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --md-sys-color-surface: #0f1216;
+      --md-sys-color-surface-dim: #0b0d10;
+      --md-sys-color-surface-container-lowest: #080a0d;
+      --md-sys-color-surface-container-low: #161b21;
+      --md-sys-color-surface-container: #1d232b;
+      --md-sys-color-surface-container-high: #262e38;
+      --md-sys-color-surface-container-highest: #313b47;
+      --md-sys-color-on-surface: #e3e8ef;
+      --md-sys-color-on-surface-variant: #bec7d3;
+      --md-sys-color-primary: #6ee7c8;
+      --md-sys-color-on-primary: #00382c;
+      --md-sys-color-primary-container: #0c5242;
+      --md-sys-color-on-primary-container: #b5fce5;
+      --md-sys-color-secondary: #f2c968;
+      --md-sys-color-on-secondary: #3b2d00;
+      --md-sys-color-secondary-container: #4d3e08;
+      --md-sys-color-on-secondary-container: #ffe7a3;
+      --md-sys-color-tertiary: #ffae9d;
+      --md-sys-color-on-tertiary: #561e13;
+      --md-sys-color-tertiary-container: #733023;
+      --md-sys-color-on-tertiary-container: #ffdad2;
+      --md-sys-color-outline: #8d97a5;
+      --md-sys-color-outline-variant: #414956;
+      --md-sys-color-error: #ffb4ab;
+      --md-sys-color-error-container: #93000a;
+      --md-sys-color-on-error-container: #ffdad6;
+      --md-sys-color-scrim: #000;
+      --md-extended-color-desktop-container: #182b29;
+      --md-extended-color-on-desktop-container: #c4f7e9;
+      --md-extended-color-android-container: #1e2820;
+      --md-extended-color-on-android-container: #bee3c4;
+      --md-extended-color-ios-container: #222533;
+      --md-extended-color-on-ios-container: #d3dbff;
+      --md-sys-shape-corner-small: 8px;
+      --md-sys-shape-corner-medium: 12px;
+      --md-sys-shape-corner-large: 16px;
+      --md-sys-shape-corner-large-increased: 20px;
+      --md-sys-shape-corner-extra-large: 28px;
+      --md-sys-shape-corner-extra-large-increased: 36px;
+      --md-sys-shape-corner-full: 999px;
+      --md-sys-motion-standard: cubic-bezier(.2, 0, 0, 1);
+      --md-motion-spatial-fast: .35s cubic-bezier(.42, 1.67, .21, .9);
+      --md-motion-spatial-default: .5s cubic-bezier(.38, 1.21, .22, 1);
+      --md-motion-spatial-slow: .65s cubic-bezier(.39, 1.29, .35, .98);
+      --md-motion-effects-fast: .15s cubic-bezier(.31, .94, .34, 1);
+      --md-motion-effects-default: .2s cubic-bezier(.34, .8, .34, 1);
+      --md-motion-effects-slow: .3s cubic-bezier(.34, .88, .34, 1);
+      --md-motion-exit: .16s cubic-bezier(.3, 0, .8, .15);
+      --md-ref-typeface: "Google Sans Flex", system-ui, -apple-system, sans-serif;
+      --md-sys-typescale-display-large: 500 clamp(3.25rem, 1.25rem + 5.5vw, 6.75rem) / .94 var(--md-ref-typeface);
+      --md-sys-typescale-display-large-tracking: -.035em;
+      --md-sys-typescale-display-medium: 500 clamp(2.6rem, 1rem + 4vw, 5rem) / .98 var(--md-ref-typeface);
+      --md-sys-typescale-display-medium-tracking: -.03em;
+      --md-sys-typescale-display-small: 500 clamp(2.1rem, 1rem + 2.8vw, 3.5rem) / 1.02 var(--md-ref-typeface);
+      --md-sys-typescale-display-small-tracking: -.025em;
+      --md-sys-typescale-headline-medium: 600 clamp(1.4rem, .9rem + 1.2vw, 2rem) / 1.12 var(--md-ref-typeface);
+      --md-sys-typescale-headline-medium-tracking: -.015em;
+      --md-sys-typescale-title-large: 620 1.25rem / 1.3 var(--md-ref-typeface);
+      --md-sys-typescale-title-large-tracking: -.005em;
+      --md-sys-typescale-title-medium: 620 1.0625rem / 1.4 var(--md-ref-typeface);
+      --md-sys-typescale-title-medium-tracking: 0;
+      --md-sys-typescale-title-small: 620 .875rem / 1.35 var(--md-ref-typeface);
+      --md-sys-typescale-title-small-tracking: .005em;
+      --md-sys-typescale-body-large: 400 clamp(1.0625rem, .95rem + .3vw, 1.1875rem) / 1.6 var(--md-ref-typeface);
+      --md-sys-typescale-body-large-tracking: 0;
+      --md-sys-typescale-body-medium: 400 .9375rem / 1.6 var(--md-ref-typeface);
+      --md-sys-typescale-body-medium-tracking: .005em;
+      --md-sys-typescale-body-small: 400 .75rem / 1.45 var(--md-ref-typeface);
+      --md-sys-typescale-body-small-tracking: .01em;
+      --md-sys-typescale-label-large: 600 .875rem / 1.25 var(--md-ref-typeface);
+      --md-sys-typescale-label-large-tracking: .01em;
+      --md-sys-typescale-label-medium: 600 .75rem / 1.33 var(--md-ref-typeface);
+      --md-sys-typescale-label-medium-tracking: .03em;
+      --md-sys-typescale-label-small: 650 .6875rem / 1.45 var(--md-ref-typeface);
+      --md-sys-typescale-label-small-tracking: .08em;
+      --md-sys-typescale-emphasized-weight: 820;
+      --md-sys-state-hover: 8%;
+      --md-sys-state-focus: 10%;
+      --md-sys-state-pressed: 12%;
+    }
+    *, *:before, *:after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scrollbar-gutter: stable; scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      font: 400 1rem / 1.5 var(--md-ref-typeface);
+      font-optical-sizing: auto;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li, dd { text-wrap: pretty; }
+    :where(h1, h2) > span { font-weight: var(--md-sys-typescale-emphasized-weight); font-variation-settings: "ROND" 100; }
+    button, a { font: inherit; }
+    img, svg { max-width: 100%; display: block; }
+    ::selection { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+    .skip-link {
+      z-index: 1000;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font: var(--md-sys-typescale-label-large);
+      padding: 12px 18px;
+      text-decoration: none;
+      position: fixed;
+      top: 12px; left: 12px;
+      transform: translateY(-180%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .sr-only {
+      clip-path: inset(50%); white-space: nowrap;
+      width: 1px; height: 1px; padding: 0; position: absolute; overflow: hidden;
+    }
+    :focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 3px; }
+    .container { width: min(100% - 40px, 1240px); margin-inline: auto; }
+    .section-band { background: var(--md-sys-color-surface-container-low); position: relative; }
+    .section-band:before, .section-band:after {
+      content: ""; z-index: 1; background: var(--md-sys-color-surface-container-low);
+      pointer-events: none; height: clamp(24px, 4vw, 48px); position: absolute; inset-inline: 0;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 48V24C360 0 1080 0 1440 24V48H0Z' fill='%23000'/%3E%3C/svg%3E") 50%/100% 100% no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 48V24C360 0 1080 0 1440 24V48H0Z' fill='%23000'/%3E%3C/svg%3E") 50%/100% 100% no-repeat;
+    }
+    .section-band:before { bottom: calc(100% - 1px); }
+    .section-band:after { top: calc(100% - 1px); transform: rotate(180deg); }
+
+    .material-symbols-rounded {
+      font-feature-settings: "liga"; letter-spacing: normal; text-transform: none;
+      white-space: nowrap; word-wrap: normal; -webkit-user-select: none; user-select: none;
+      direction: ltr; flex: none; justify-content: center; align-items: center;
+      font-family: "Material Symbols Rounded"; font-size: 24px; font-style: normal;
+      font-weight: 400; line-height: 1; display: inline-flex;
+    }
+
+    .btn {
+      min-height: 44px; color: inherit; cursor: pointer;
+      font: var(--md-sys-typescale-label-large); font-variation-settings: "ROND" 100;
+      letter-spacing: var(--md-sys-typescale-label-large-tracking);
+      white-space: nowrap; border: 0; border-radius: 28px;
+      justify-content: center; align-items: center; gap: 9px;
+      padding: 10px 20px; text-decoration: none; display: inline-flex;
+    }
+    .btn, .icon-button {
+      -webkit-tap-highlight-color: transparent;
+      transition: border-radius var(--md-motion-spatial-fast);
+      position: relative;
+    }
+    .btn:after, .icon-button:after {
+      content: ""; border-radius: inherit; opacity: 0; pointer-events: none;
+      transition: opacity var(--md-motion-effects-fast);
+      background: currentColor; position: absolute; inset: 0;
+    }
+    .btn:hover:after, .icon-button:hover:after { opacity: var(--md-sys-state-hover); transition: none; }
+    .btn:focus-visible:after, .icon-button:focus-visible:after { opacity: var(--md-sys-state-focus); }
+    .btn:active:after, .icon-button:active:after { opacity: var(--md-sys-state-pressed); transition: none; }
+    .btn:active { border-radius: 12px; }
+    .btn-lg:active, .icon-button:active { border-radius: 16px; }
+    .btn .material-symbols-rounded { font-size: 20px; }
+    .btn-filled { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+    .btn-tonal { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+    .btn-outlined { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-primary); }
+    .btn-lg { min-height: 56px; font: var(--md-sys-typescale-title-medium); font-variation-settings: "ROND" 100; padding: 14px 26px; }
+    .btn-sm { min-height: 40px; padding: 9px 18px; }
+    .icon-button {
+      background: var(--md-sys-color-surface-container-high); width: 48px; height: 48px;
+      color: var(--md-sys-color-on-surface); cursor: pointer; border: 0; border-radius: 24px;
+      justify-content: center; align-items: center; display: inline-flex;
+    }
+
+    /* Dialogs */
+    .site-dialog {
+      background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+      border: 0;
+    }
+    .site-dialog::backdrop {
+      background: color-mix(in srgb, var(--md-sys-color-scrim) 76%, transparent);
+      backdrop-filter: blur(4px);
+    }
+
+    .download-dialog {
+      border-radius: var(--md-sys-shape-corner-extra-large-increased);
+      overflow-wrap: anywhere; width: min(860px, 100% - 28px);
+      max-height: calc(100dvh - 28px); margin: auto; padding: 28px; overflow: auto;
+    }
+    .download-dialog__header { justify-content: space-between; align-items: flex-start; gap: 24px; display: flex; }
+    .download-dialog h2 { font: var(--md-sys-typescale-display-small); letter-spacing: var(--md-sys-typescale-display-small-tracking); }
+    .download-dialog__platforms {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+      gap: 8px; margin-top: 28px; display: grid;
+    }
+    .download-dialog__platforms button {
+      border-radius: var(--md-sys-shape-corner-large-increased);
+      background: var(--md-sys-color-surface-container-high); min-height: 70px;
+      color: var(--md-sys-color-on-surface); cursor: pointer; text-align: left;
+      transition: background var(--md-motion-effects-default), color var(--md-motion-effects-default);
+      border: 0; grid-template-columns: 28px minmax(0, 1fr) 24px; align-items: center;
+      gap: 12px; padding: 11px 13px; display: grid;
+    }
+    .download-dialog__platforms button[aria-pressed="true"] {
+      background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+    }
+    .download-dialog__platforms svg, .download-dialog__selection header > svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .download-dialog__platforms button > span:nth-child(2), .download-dialog__selection header > div { flex-direction: column; min-width: 0; display: flex; }
+    .download-dialog__platforms strong { font: var(--md-sys-typescale-title-small); }
+    .download-dialog__platforms small { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-small); }
+    .download-dialog__platforms button[aria-pressed="true"] small { color: inherit; opacity: .88; }
+
+    .download-dialog__architectures { flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 18px; display: flex; }
+    .download-dialog__architectures > h3 { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-medium); }
+    .download-dialog__architectures > div { flex-wrap: wrap; gap: 6px; display: flex; }
+    .download-dialog__architectures button {
+      border-radius: var(--md-sys-shape-corner-medium);
+      background: var(--md-sys-color-surface-container-high); min-height: 38px;
+      color: var(--md-sys-color-on-surface-variant); cursor: pointer;
+      font: var(--md-sys-typescale-label-large); border: 0; padding: 8px 14px;
+    }
+    .download-dialog__platforms button:hover:not([aria-pressed="true"]),
+    .download-dialog__architectures button:hover:not([aria-pressed="true"]) {
+      background: var(--md-sys-color-surface-container-highest);
+    }
+    .download-dialog__architectures button[aria-pressed="true"] {
+      background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+    }
+    .download-dialog__selection {
+      border-radius: var(--md-sys-shape-corner-extra-large);
+      background: var(--md-sys-color-surface-container); margin-top: 16px; padding: 20px;
+    }
+    .download-dialog__selection > header { grid-template-columns: 32px 1fr; align-items: start; gap: 14px; display: grid; }
+    .download-dialog__selection strong { font: var(--md-sys-typescale-title-medium); }
+    .download-dialog__selection header span { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-small); }
+    .download-dialog__install { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 26px; margin-top: 20px; display: grid; }
+    .download-dialog__install h3 { font: var(--md-sys-typescale-title-small); }
+    .download-dialog__install ol { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); margin: 12px 0 0 1.2rem; }
+    .download-dialog__install li + li { margin-top: 6px; }
+    .download-dialog__status { min-height: 19px; color: var(--md-sys-color-primary); font: var(--md-sys-typescale-body-small); margin-top: 9px; }
+    .download-dialog__download-actions { flex-wrap: wrap; gap: 8px; margin-top: 13px; display: flex; }
+    .download-dialog__notice {
+      border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container); font: var(--md-sys-typescale-body-medium);
+      margin-top: 14px; padding: 16px;
+    }
+    .download-dialog__notice .btn { margin-top: 12px; }
+    .download-dialog__footer { justify-content: flex-end; margin-top: 18px; display: flex; }
+
+    /* Navbar */
+    .navbar { z-index: 100; background: var(--md-sys-color-surface-container-low); position: sticky; top: 0; }
+    .navbar__inner { align-items: center; gap: 24px; min-height: 80px; display: flex; }
+    .navbar__brand {
+      color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-title-large);
+      letter-spacing: var(--md-sys-typescale-title-large-tracking);
+      align-items: center; gap: 12px; margin-right: auto; text-decoration: none; display: inline-flex;
+    }
+    .navbar__brand-mark { width: 50px; height: 50px; flex: none; }
+    .navbar__links { align-items: center; gap: 4px; display: flex; }
+    .navbar__links > a:not(.btn) {
+      border-radius: var(--md-sys-shape-corner-full); color: var(--md-sys-color-on-surface-variant);
+      font: var(--md-sys-typescale-label-large); font-variation-settings: "ROND" 100;
+      padding: 10px 14px; text-decoration: none;
+    }
+    .navbar__links > a:not(.btn):hover, .navbar__links > a.is-active {
+      background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface);
+    }
+    .navbar__links .btn { margin-left: 10px; }
+    .navbar__menu { display: none; }
+    .navbar__drawer {
+      top: 100%; border-radius: 0 0 var(--md-sys-shape-corner-extra-large) var(--md-sys-shape-corner-extra-large);
+      background: var(--md-sys-color-surface-container-low); max-height: calc(100dvh - 100%);
+      padding: 6px 0 18px; display: none; position: absolute; inset-inline: 0; overflow-y: auto;
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+    .navbar__drawer.is-open { display: block; }
+    .navbar__drawer .container { gap: 4px; display: grid; }
+    .navbar__drawer a, .navbar__drawer-download {
+      border-radius: var(--md-sys-shape-corner-full); min-height: 52px;
+      color: var(--md-sys-color-on-surface); cursor: pointer;
+      font: var(--md-sys-typescale-title-small); font-variation-settings: "ROND" 100;
+      text-align: left; background: transparent; border: 0; align-items: center;
+      gap: 16px; padding: 10px 18px; text-decoration: none; display: flex;
+    }
+    .navbar__drawer a:hover, .navbar__drawer-download:hover {
+      background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+    }
+
+    /* Hero */
+    .hero { background: var(--md-sys-color-surface); padding: 32px 0 86px; }
+    .hero__layout {
+      background: var(--md-sys-color-surface-container-low);
+      border-radius: 44px 44px 18px;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr);
+      gap: 24px; padding: clamp(32px, 6vw, 72px); display: grid;
+    }
+    .hero__copy { max-width: 830px; }
+    .hero h1 { max-width: 860px; font: var(--md-sys-typescale-display-large); letter-spacing: var(--md-sys-typescale-display-large-tracking); margin: 0 0 26px; }
+    .hero h1 span { color: var(--md-sys-color-primary); }
+    .hero__lede { max-width: 680px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-large); }
+    .hero__actions { flex-wrap: wrap; gap: 12px; margin-top: 34px; display: flex; }
+    .hero__signal {
+      isolation: isolate; background: var(--md-sys-color-secondary-container); min-height: 330px;
+      color: var(--md-sys-color-on-secondary-container); border-radius: 28px 64px;
+      flex-direction: column; justify-content: space-between; align-self: end;
+      padding: 28px; display: flex; position: relative; overflow: hidden;
+    }
+    .hero__signal-icon {
+      z-index: -1; color: currentColor; opacity: .12; font-size: clamp(96px, 10vw, 136px);
+      position: absolute; top: 18px; right: 18px; transform: rotate(-8deg);
+    }
+    .hero__signal strong { font: var(--md-sys-typescale-headline-medium); margin-bottom: 10px; display: block; }
+    .hero__signal p { font: var(--md-sys-typescale-body-medium); }
+    .hero__stats { grid-template-columns: repeat(3, 1fr); gap: 10px; display: grid; }
+    .hero__stats div { min-width: 0; }
+    .hero__stats dt { font: var(--md-sys-typescale-label-small); font-variation-settings: "ROND" 100; letter-spacing: var(--md-sys-typescale-label-small-tracking); margin-bottom: 3px; opacity: .8; }
+    .hero__stats dd { min-height: 20px; font: var(--md-sys-typescale-title-medium); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Showcase & Simulated UI Previews */
+    .showcase { background: var(--md-sys-color-surface); padding: 44px 0 92px; }
+    .showcase__heading { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 28px; display: flex; }
+    .showcase__heading > p { max-width: 48ch; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-large); }
+    .view-switch { background: var(--md-sys-color-surface-container-low); border-radius: 999px; flex-wrap: wrap; flex-shrink: 0; gap: 4px; max-width: 100%; padding: 5px; display: flex; }
+    .view-switch button {
+      min-height: 44px; color: var(--md-sys-color-on-surface-variant); cursor: pointer;
+      font: var(--md-sys-typescale-label-large); font-variation-settings: "ROND" 100;
+      transition: background var(--md-motion-effects-default), color var(--md-motion-effects-default);
+      background: transparent; border: 0; border-radius: 999px; padding: 10px 20px;
+    }
+    .view-switch button[aria-pressed="true"] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+    .view-switch button:hover:not([aria-pressed="true"]) { background: var(--md-sys-color-surface-container-high); }
+
+    .showcase__mosaic {
+      grid-template-columns: minmax(0, 2.6fr) repeat(2, minmax(0, 1fr));
+      grid-template-areas: "desktop android ios"; gap: 14px; display: grid;
+    }
+    .preview-tile { background: var(--md-sys-color-surface-container-low); border-radius: 28px; flex-direction: column; gap: 24px; min-width: 0; padding: 24px; display: flex; }
+    .preview-tile--desktop { background: var(--md-extended-color-desktop-container); color: var(--md-extended-color-on-desktop-container); border-top-left-radius: 48px; grid-area: desktop; }
+    .preview-tile--android { background: var(--md-extended-color-android-container); color: var(--md-extended-color-on-android-container); grid-area: android; }
+    .preview-tile--ios { background: var(--md-extended-color-ios-container); color: var(--md-extended-color-on-ios-container); border-top-right-radius: 48px; grid-area: ios; }
+    .preview-tile figcaption { flex-direction: column; gap: 7px; min-width: 0; display: flex; }
+    .preview-tile__label { align-items: center; gap: 9px; display: flex; }
+    .preview-tile__label svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .preview-tile__label strong { font: var(--md-sys-typescale-title-medium); }
+    .preview-tile__detail { font: var(--md-sys-typescale-body-small); opacity: .88; }
+    .preview-tile__screen {
+      width: 100%; aspect-ratio: var(--preview-ratio); background: #0c1015;
+      cursor: zoom-in; border: 1px solid rgba(255,255,255,.08); border-radius: 14px;
+      flex: none; margin-block: auto; padding: 0; display: block; overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0,0,0,.38);
+    }
+    .screen { width: 100%; height: 100%; color: #e6edf3; text-align: left; position: relative; overflow: hidden; container-type: inline-size; background: #0d1117; display: flex; flex-direction: column; }
+
+    /* App Mockup UI inside .screen */
+    .ui-app { width: 100%; height: 100%; display: flex; flex-direction: column; font-size: clamp(8px, 2.5cqw, 13px); background: radial-gradient(circle at 20% 0%, rgba(110,231,200,.14), transparent 55%), #0c1015; padding: 4cqw; gap: 3cqw; }
+    .ui-app--desktop { padding: 2.2cqw; gap: 1.6cqw; font-size: clamp(9px, 1.3cqw, 14px); }
+    .ui-topbar { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+    .ui-brand { display: flex; align-items: center; gap: 1.2cqw; font-weight: 700; font-size: 1.15em; }
+    .ui-dot { width: 1.3em; height: 1.3em; border-radius: 50%; background: linear-gradient(135deg, #6ee7c8, #0c5242); flex: none; }
+    .ui-search { flex: 1; max-width: 45%; background: rgba(255,255,255,.07); border-radius: 99px; padding: .5em 1em; color: rgba(255,255,255,.65); font-size: .85em; display: flex; align-items: center; gap: .5em; }
+    .ui-chips { display: flex; gap: .45em; overflow: hidden; flex-wrap: nowrap; }
+    .ui-chip { background: rgba(255,255,255,.08); border-radius: 99px; padding: .35em .8em; font-size: .78em; white-space: nowrap; }
+    .ui-chip--active { background: #6ee7c8; color: #00382c; font-weight: 600; }
+    .ui-desktop-body { flex: 1; display: grid; grid-template-columns: 16% 1fr; gap: 2cqw; min-height: 0; }
+    .ui-sidebar { display: flex; flex-direction: column; gap: .5em; }
+    .ui-navitem { padding: .55em .8em; border-radius: 10px; font-size: .85em; color: rgba(255,255,255,.72); display: flex; align-items: center; gap: .6em; }
+    .ui-navitem--on { background: #0c5242; color: #b5fce5; font-weight: 600; }
+    .ui-section-title { font-weight: 700; font-size: 1.1em; margin-bottom: .5em; }
+    .ui-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqw; }
+    .ui-grid--mobile { grid-template-columns: repeat(2, 1fr); gap: 3cqw; }
+    .ui-card { background: rgba(255,255,255,.05); border-radius: 10px; padding: .7em; display: flex; flex-direction: column; gap: .45em; }
+    .ui-art { aspect-ratio: 1; border-radius: 8px; width: 100%; position: relative; overflow: hidden; }
+    .ui-title { font-weight: 600; font-size: .82em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ui-sub { font-size: .72em; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ui-rows { display: flex; flex-direction: column; gap: .65em; flex: 1; overflow: hidden; }
+    .ui-row { display: grid; grid-template-columns: 2.5em 1fr auto; align-items: center; gap: .8em; padding: .4em .6em; border-radius: 10px; background: rgba(255,255,255,.04); }
+    .ui-row-art { width: 2.5em; height: 2.5em; border-radius: 6px; }
+    .ui-badge { background: rgba(110,231,200,.18); color: #6ee7c8; border-radius: 99px; padding: .2em .6em; font-size: .7em; font-weight: 600; }
+    .ui-miniplayer { margin-top: auto; background: #1a242c; border-radius: 14px; padding: .7em 1em; display: flex; align-items: center; justify-content: space-between; gap: .8em; border: 1px solid rgba(110,231,200,.2); }
+    .ui-playbtn { width: 2.2em; height: 2.2em; border-radius: 50%; background: #6ee7c8; color: #00382c; display: grid; place-items: center; font-weight: 800; flex: none; }
+    .ui-player-full { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5cqw; padding: 2cqw; }
+    .ui-player-desktop { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; align-items: center; padding: 1.5cqw 3cqw; }
+    .ui-cover-lg { width: 72%; max-width: 240px; aspect-ratio: 1; border-radius: 16px; margin-inline: auto; box-shadow: 0 18px 38px rgba(0,0,0,.5); }
+    .ui-bar { height: 4px; border-radius: 99px; background: rgba(255,255,255,.16); overflow: hidden; margin-top: .5em; }
+    .ui-bar > span { display: block; width: 62%; height: 100%; background: #6ee7c8; border-radius: inherit; }
+    .ui-lyrics-box { display: flex; flex-direction: column; gap: .55em; font-size: 1.05em; font-weight: 700; }
+    .ui-lyrics-dim { opacity: .4; }
+    .ui-lyrics-hi { color: #6ee7c8; transform: scale(1.02); transform-origin: left; }
+    .ui-bottom-nav { display: flex; justify-content: space-around; padding-top: .6em; border-top: 1px solid rgba(255,255,255,.08); font-size: .78em; opacity: .85; }
+
+    /* Lightbox Dialog */
+    .preview-dialog {
+      background: transparent; width: 100vw; max-width: none; height: 100dvh; max-height: none;
+      margin: 0; padding: 64px 20px; position: fixed; inset: 0; overflow: hidden;
+    }
+    .preview-dialog[open] { place-items: center; display: grid; }
+    .preview-dialog__close { z-index: 2; position: fixed; top: 16px; right: 16px; }
+    .preview-dialog__screen {
+      width: min(100%, calc((100dvh - 128px) * var(--preview-ratio)));
+      max-height: calc(100dvh - 128px);
+      aspect-ratio: var(--preview-ratio); border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    /* Features */
+    .features, .platforms { padding: 92px 0; }
+    .features { --animation-play-state: running; }
+    .features.is-paused { --animation-play-state: paused; }
+    .platforms h2 { font: var(--md-sys-typescale-display-medium); letter-spacing: var(--md-sys-typescale-display-medium-tracking); }
+    .platforms header > p:last-child { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-large); }
+    .features__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; display: grid; }
+    .features__card {
+      isolation: isolate; background: var(--md-sys-color-surface-container); border-radius: 28px;
+      flex-direction: column; grid-column: span 2; justify-content: flex-start;
+      gap: 20px; min-height: 250px; padding: 28px; display: flex; position: relative; overflow: hidden;
+    }
+    .features__card--1, .features__card--2 { grid-column: span 3; min-height: 395px; justify-content: space-between; }
+    .features__card--1 { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-radius: 28px 72px 28px 28px; justify-content: flex-start; }
+    .features__card--2 { background: #26241b; border-radius: 28px 28px 72px; container-type: inline-size; }
+    .features__card--6 {
+      background: var(--md-sys-color-surface-container-high); grid-column: span 6;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+      column-gap: 40px; min-height: 180px; display: grid;
+    }
+    .features__card--6 .features__copy { grid-area: 1 / 2 / span 2; }
+    .features__controls { flex-wrap: wrap; gap: 6px; list-style: none; display: flex; }
+    .features__controls li {
+      background: var(--md-sys-color-surface-container-highest); font: var(--md-sys-typescale-label-large);
+      border-radius: 8px; align-items: center; gap: 8px; padding: 8px 12px; display: flex;
+    }
+    .features__controls strong { color: var(--md-sys-color-primary); font-variant-numeric: tabular-nums; }
+    .features__top { flex-wrap: wrap; align-items: center; gap: 10px; display: flex; }
+    .features__icon { flex: 0 0 48px; width: 48px; height: 48px; position: relative; }
+    .features__icon-glyph { place-items: center; width: 48px; height: 48px; font-size: 26px; line-height: 1; display: grid; position: relative; z-index: 1; }
+    .features__label { font: var(--md-sys-typescale-title-medium); }
+    .features__card h3 { max-width: 20ch; font: var(--md-sys-typescale-headline-medium); margin-bottom: 10px; }
+    .features__card p { max-width: 46ch; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+    .features__card--1 p { color: var(--md-sys-color-on-primary-container); }
+    .features__card--6 p { max-width: 65ch; }
+
+    .lyrics-toggle {
+      height: 44px; color: var(--md-sys-color-on-secondary-container); cursor: pointer;
+      background: rgba(255,255,255,.06); border: 0; border-radius: 50%; flex: 0 0 44px;
+      place-items: center; margin-left: auto; display: grid;
+    }
+    .lyrics-toggle:hover { background: rgba(255,255,255,.12); }
+    .features__lyrics {
+      font-variation-settings: "ROND" 100; letter-spacing: -.02em; flex: none;
+      height: 144px; font-size: min(7cqw, 2.1rem); font-weight: 760; line-height: 1.2;
+      position: relative; overflow: hidden;
+    }
+    .lyrics-line {
+      top: calc(50% - .85em); transform-origin: 0; height: 1.7em;
+      animation: 9s cubic-bezier(.22, 1, .36, 1) infinite lyrics-line-anim;
+      animation-delay: var(--line-delay); animation-play-state: var(--animation-play-state);
+      flex-wrap: wrap; align-content: center; column-gap: .24em;
+      display: flex; position: absolute; inset-inline: 4px;
+    }
+    .lyrics-word {
+      color: #fff5d6; animation: 9s linear infinite backwards lyrics-word-anim;
+      animation-delay: calc(var(--line-delay) + var(--word) * .32s);
+      animation-play-state: var(--animation-play-state); display: inline-block;
+    }
+    @keyframes lyrics-line-anim {
+      0%, 25%, to { opacity: 1; transform: translateY(0) scale(1); }
+      33%, 58% { opacity: .5; transform: translateY(-100%) scale(.94); }
+      62% { opacity: 0; transform: translateY(-110%) scale(.94); }
+      63% { opacity: 0; transform: translateY(110%) scale(.94); }
+      66%, 92% { opacity: .5; transform: translateY(100%) scale(.94); }
+    }
+    @keyframes lyrics-word-anim {
+      0%, to { opacity: .4; transform: none; }
+      3% { opacity: 1; transform: translateY(-.055em) scale(1.08); }
+      8%, 24% { opacity: 1; transform: none; }
+      34% { opacity: .4; }
+    }
+
+    /* Platforms */
+    .platforms { isolation: isolate; background: var(--md-sys-color-surface); position: relative; overflow: hidden; }
+    .platforms:before {
+      z-index: -1; content: ""; pointer-events: none; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='20' cy='20' r='2' fill='%236ee7c8' fill-opacity='0.06'/%3E%3Ccircle cx='80' cy='20' r='1.5' fill='%23f2c968' fill-opacity='0.05'/%3E%3Ccircle cx='50' cy='60' r='2' fill='%236ee7c8' fill-opacity='0.05'/%3E%3Ccircle cx='110' cy='80' r='1.5' fill='%23ffae9d' fill-opacity='0.05'/%3E%3C/svg%3E");
+    }
+    .platforms__layout { grid-template-columns: minmax(280px, .7fr) minmax(0, 1.3fr); align-items: start; gap: clamp(56px, 9vw, 130px); display: grid; }
+    .platforms header > p:last-child { max-width: 520px; margin-top: 24px; }
+    .platforms__list { border-radius: 16px; gap: 3px; display: grid; }
+    .platforms__list button {
+      background: var(--md-sys-color-surface-container); min-height: 82px;
+      color: var(--md-sys-color-on-surface); cursor: pointer; text-align: left;
+      border: 0; border-radius: 4px; grid-template-columns: 54px minmax(120px, 1fr);
+      align-items: center; gap: 16px; padding: 10px 12px; display: grid;
+    }
+    .platforms__list button:first-child { border-radius: 16px 16px 4px 4px; }
+    .platforms__list button:last-child { border-radius: 4px 4px 16px 16px; }
+    .platforms__list button:hover, .platforms__list button:focus-visible { background: var(--md-sys-color-surface-container-high); }
+    .platforms__icon { background: var(--md-sys-color-surface-container-highest); border-radius: 16px; place-items: center; width: 52px; height: 52px; display: grid; }
+    .platforms__icon svg { width: 24px; height: 24px; }
+    .platforms__name { flex-direction: column; min-width: 0; display: flex; }
+    .platforms__name strong { font: var(--md-sys-typescale-title-medium); }
+    .platforms__name small { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-small); }
+
+    /* FAQ Section */
+    .faq { padding: 108px 0; }
+    .faq__layout { grid-template-columns: minmax(280px, .65fr) minmax(0, 1.35fr); gap: 24px; display: grid; }
+    .faq header { border-radius: var(--md-sys-shape-corner-extra-large); background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); align-self: start; padding: 36px; }
+    .faq h2 { font: var(--md-sys-typescale-display-medium); letter-spacing: var(--md-sys-typescale-display-medium-tracking); }
+    .faq__more { margin-top: 24px; }
+    .faq__list { align-self: start; gap: 3px; display: grid; }
+    .faq__list details { background: var(--md-sys-color-surface-container); border-radius: 4px; overflow: hidden; }
+    .faq__list details:first-child { border-top-left-radius: var(--md-sys-shape-corner-extra-large); border-top-right-radius: var(--md-sys-shape-corner-extra-large); }
+    .faq__list details:last-child { border-bottom-left-radius: var(--md-sys-shape-corner-extra-large); border-bottom-right-radius: var(--md-sys-shape-corner-extra-large); }
+    .faq__question { color: var(--md-sys-color-on-surface); cursor: pointer; display: block; list-style: none; }
+    .faq__question::-webkit-details-marker { display: none; }
+    .faq__question h3 { min-height: 78px; font: var(--md-sys-typescale-title-medium); grid-template-columns: 1fr 44px; align-items: center; gap: 18px; padding: 10px 12px 10px 24px; display: grid; }
+    .faq__mark { border-radius: var(--md-sys-shape-corner-full); background: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent); width: 44px; height: 44px; transition: transform var(--md-motion-spatial-fast); }
+    .faq__list details[open] .faq__mark { transform: rotate(45deg); }
+    .faq__answer p { max-width: 680px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); padding: 0 76px 20px 24px; }
+    .faq__answer a { color: var(--md-sys-color-primary); text-underline-offset: 2px; }
+
+    /* Download CTA */
+    .download {
+      background: var(--md-sys-color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='20' cy='20' r='2' fill='%236ee7c8' fill-opacity='0.06'/%3E%3Ccircle cx='80' cy='20' r='1.5' fill='%23f2c968' fill-opacity='0.05'/%3E%3Ccircle cx='50' cy='60' r='2' fill='%236ee7c8' fill-opacity='0.05'/%3E%3C/svg%3E");
+      padding: 84px 0;
+    }
+    .download__panel {
+      background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);
+      border-radius: 52px 20px 52px 52px; grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end; gap: 48px; padding: clamp(32px, 6vw, 72px); display: grid;
+    }
+    .download h2 { font: var(--md-sys-typescale-display-medium); letter-spacing: var(--md-sys-typescale-display-medium-tracking); margin: 0 0 20px; }
+    .download__copy > p { max-width: 560px; font: var(--md-sys-typescale-body-large); }
+    .download__actions { flex-direction: column; gap: 10px; min-width: 220px; display: flex; }
+    .download__actions .btn-outlined { color: var(--md-sys-color-on-primary-container); }
+
+    /* Footer */
+    .footer { background: var(--md-sys-color-surface-container-low); border-radius: 44px 44px 0 0; padding: 66px 0 38px; }
+    .footer__top { align-items: center; padding-bottom: 34px; display: flex; }
+    .footer__brand { color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-title-large); align-items: center; gap: 12px; text-decoration: none; display: inline-flex; }
+    .footer__brand svg { width: 46px; height: 46px; }
+    .footer__links { flex-wrap: wrap; gap: 8px; padding: 24px 0; display: flex; }
+    .footer__links a {
+      border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-high);
+      min-height: 44px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large);
+      align-items: center; gap: 8px; padding: 9px 16px; text-decoration: none; display: inline-flex;
+    }
+    .footer__links a:hover { background: var(--md-sys-color-surface-container-highest); }
+    .footer__links .material-symbols-rounded { font-size: 18px; }
+    .footer__bottom { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-small); justify-content: space-between; gap: 30px 60px; padding-top: 28px; display: flex; }
+    .footer__bottom p { max-width: 620px; }
+    .footer__bottom a { color: var(--md-sys-color-primary); }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .showcase__mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "desktop desktop" "android ios"; }
+      .preview-tile--android .preview-tile__screen, .preview-tile--ios .preview-tile__screen { align-self: center; max-width: 240px; }
+      .preview-tile--ios { border-top-right-radius: 28px; }
+      .preview-tile--desktop { border-top-right-radius: 48px; }
+    }
+    @media (max-width: 940px) {
+      .hero__layout, .platforms__layout, .faq__layout, .download__panel { grid-template-columns: 1fr; }
+      .features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .features__card, .features__card--1, .features__card--2, .features__card--6 { grid-column: auto; min-height: 280px; }
+      .features__card--6 { grid-column: 1 / -1; grid-template-columns: 1fr; row-gap: 24px; }
+      .features__card--6 .features__copy { grid-area: auto; }
+    }
+    @media (max-width: 800px) {
+      .navbar__inner { min-height: 72px; }
+      .navbar__links { display: none; }
+      .navbar__menu { display: inline-flex; }
+    }
+    @media (max-width: 760px) {
+      .download-dialog__install { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 28px, 1240px); }
+      .hero { padding: 14px 0 64px; }
+      .hero__layout { border-radius: 30px 30px 14px; gap: 32px; padding: 30px 24px; }
+      .features__grid { grid-template-columns: 1fr; }
+      .footer { border-radius: 32px 32px 0 0; }
+      .footer__bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .download-dialog { padding: 18px; border-radius: var(--md-sys-shape-corner-extra-large); }
+      .download-dialog__download-actions .btn, .download-dialog__footer .btn, .hero__actions .btn, .download__actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .lyrics-toggle { display: none; }
+      .lyrics-line, .lyrics-word { animation: none; }
+      .lyrics-line:not(:first-child) { visibility: hidden; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Download Modal -->
+  <dialog id="download-dialog" class="site-dialog download-dialog" aria-labelledby="dl-title">
+    <div class="download-dialog__header">
+      <h2 id="dl-title">Download NimbleTune</h2>
+      <form method="dialog">
+        <button class="icon-button" type="submit" aria-label="Close dialog">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="download-dialog__platforms" role="group" aria-label="Platform" id="dl-platform-group">
+      <button type="button" data-platform="android" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C3.52 11.12 1.65 14.07 1.33 17.5h21.34c-.32-3.43-2.19-6.38-5.07-8.02zM7 14.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+        <span><strong>Android</strong><small>APK</small></span>
+        <span class="material-symbols-rounded dl-check" aria-hidden="true">check</span>
+      </button>
+      <button type="button" data-platform="ios" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.66-.81 1.11-1.93.99-3.05-.95.04-2.11.63-2.79 1.44-.61.71-1.15 1.85-1 2.95 1.07.08 2.15-.53 2.8-1.34z"/></svg>
+        <span><strong>iOS</strong><small>IPA</small></span>
+        <span class="material-symbols-rounded dl-check" aria-hidden="true" hidden>check</span>
+      </button>
+      <button type="button" data-platform="linux" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C9.5 2 8 4 8 6.8c0 1.4.4 2.5.2 3.3-.4 1.3-2.3 3-2.9 5-.4 1.3-.3 2.9.6 3.7.7.7 1.8.8 3.1.9.7.1 1.4.3 3 .3s2.3-.2 3-.3c1.3-.1 2.4-.2 3.1-.9.9-.8 1-2.4.6-3.7-.6-2-2.5-3.7-2.9-5-.2-.8.2-1.9.2-3.3C16 4 14.5 2 12 2zm-1.5 4.8a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm3 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM12 10.6c.9 0 1.7.4 1.7.9 0 .4-.8.9-1.7.9s-1.7-.5-1.7-.9c0-.5.8-.9 1.7-.9z"/></svg>
+        <span><strong>Linux</strong><small>AppImage</small></span>
+        <span class="material-symbols-rounded dl-check" aria-hidden="true" hidden>check</span>
+      </button>
+      <button type="button" data-platform="macos" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm-2 15h20v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1z"/></svg>
+        <span><strong>macOS</strong><small>DMG</small></span>
+        <span class="material-symbols-rounded dl-check" aria-hidden="true" hidden>check</span>
+      </button>
+      <button type="button" data-platform="windows" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.45L10.94 4.3v7.15H3V5.45zm0 13.1V12.5h7.94v7.15L3 18.55zM12.06 4.15L21 2.8v8.65h-8.94V4.15zm8.94 8.35v8.7l-8.94-1.3V12.5H21z"/></svg>
+        <span><strong>Windows</strong><small>Installer or ZIP</small></span>
+        <span class="material-symbols-rounded dl-check" aria-hidden="true" hidden>check</span>
+      </button>
+    </div>
+
+    <div class="download-dialog__architectures" id="dl-arch-wrap">
+      <h3>Build variant</h3>
+      <div id="dl-arch-buttons"></div>
+    </div>
+
+    <section class="download-dialog__selection">
+      <header>
+        <span id="dl-selected-icon"></span>
+        <div>
+          <strong id="dl-selected-title">Android · Universal</strong>
+          <span id="dl-selected-sub">Android 7 and newer · APK</span>
+        </div>
+      </header>
+      <div class="download-dialog__install">
+        <div>
+          <h3>Install</h3>
+          <ol id="dl-steps">
+            <li>Download the APK file.</li>
+            <li>If Android asks, allow installs from your browser or file manager.</li>
+            <li>Tap the APK and follow the prompts to install.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Download</h3>
+          <p class="download-dialog__status" id="dl-status" role="status" aria-atomic="true">
+            Fetching latest release from GitHub…
+          </p>
+          <div class="download-dialog__download-actions">
+            <a id="dl-primary-link" href="https://github.com/gumlaybeg/NimbleTune/releases/latest" class="btn btn-filled" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-rounded" aria-hidden="true">download</span>
+              <span id="dl-primary-label">Browse release files</span>
+            </a>
+            <button type="button" class="btn btn-outlined" id="dl-notice-btn">
+              <span class="material-symbols-rounded" aria-hidden="true">info</span> Notice
+            </button>
+          </div>
+          <div id="dl-notice-box" class="download-dialog__notice" role="note" hidden>
+            <p>NimbleTune does not host, upload, or distribute any music, videos, or other media. It plays streams directly from YouTube Music, just like the official website. It does not bypass DRM, and Premium-only features like higher audio quality still require your own YouTube Music Premium subscription.</p>
+            <button type="button" class="btn btn-tonal" id="dl-notice-dismiss">Dismiss notice</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <form method="dialog" class="download-dialog__footer">
+      <button type="submit" class="btn btn-outlined">Close</button>
+    </form>
+  </dialog>
+
+  <!-- Preview Lightbox -->
+  <dialog id="preview-dialog" class="site-dialog preview-dialog" aria-label="App screen preview">
+    <form method="dialog" class="preview-dialog__close">
+      <button class="icon-button" type="submit" aria-label="Close preview" autofocus>
+        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+      </button>
+    </form>
+    <div id="preview-dialog-stage" class="preview-dialog__screen" style="--preview-ratio: 1920 / 1000;"></div>
+  </dialog>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="NimbleTune home">
+        <svg class="navbar__brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="18" fill="#0c5242"/>
+          <rect x="4" y="4" width="56" height="56" rx="18" stroke="#6ee7c8" stroke-opacity=".28" stroke-width="2"/>
+          <path d="M23 44V22.5c0-1.9 1.3-3.5 3.2-3.9l17-3.5c2.5-.5 4.8 1.4 4.8 4v18.4" stroke="#6ee7c8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M23 27.5l25-5" stroke="#f2c968" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="19" cy="44" r="6" fill="#6ee7c8"/>
+          <circle cx="44" cy="38" r="6" fill="#6ee7c8"/>
+        </svg>
+        <span>NimbleTune</span>
+      </a>
+      <nav class="navbar__links" aria-label="Main">
+        <a href="index.html#desktop">Showcase</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#platforms">Platforms</a>
+        <a href="guides.html">Guides</a>
+        <a href="faq.html">FAQ</a>
+        <button type="button" class="btn btn-filled btn-sm js-open-download" aria-haspopup="dialog">
+          <span class="material-symbols-rounded" aria-hidden="true">download</span> Download
+        </button>
+      </nav>
+      <button class="icon-button navbar__menu" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation">
+        <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+      </button>
+    </div>
+    <nav id="mobile-navigation" class="navbar__drawer" aria-label="Mobile">
+      <div class="container">
+        <a href="index.html#desktop"><span class="material-symbols-rounded" aria-hidden="true">devices</span>Showcase</a>
+        <a href="index.html#features"><span class="material-symbols-rounded" aria-hidden="true">tune</span>Features</a>
+        <a href="index.html#platforms"><span class="material-symbols-rounded" aria-hidden="true">devices</span>Platforms</a>
+        <a href="guides.html"><span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>Guides</a>
+        <a href="faq.html"><span class="material-symbols-rounded" aria-hidden="true">help</span>FAQ</a>
+        <button type="button" class="navbar__drawer-download js-open-download" aria-haspopup="dialog">
+          <span class="material-symbols-rounded" aria-hidden="true">download</span> Download
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__layout">
+          <div class="hero__copy">
+            <h1 id="hero-title">Music <span>without the noise</span></h1>
+            <p class="hero__lede">A free, open-source YouTube Music player for Android, iOS, Windows, macOS, and Linux. No ads, no clutter, just your music.</p>
+            <div class="hero__actions">
+              <button type="button" class="btn btn-filled btn-lg js-open-download" aria-haspopup="dialog">
+                <span class="material-symbols-rounded" aria-hidden="true">download</span> Download NimbleTune
+              </button>
+              <a href="https://github.com/gumlaybeg/NimbleTune" class="btn btn-outlined btn-lg" target="_blank" rel="noopener noreferrer">
+                <span class="material-symbols-rounded" aria-hidden="true">code</span> View source
+              </a>
+            </div>
+          </div>
+          <div class="hero__signal">
+            <span class="hero__signal-icon material-symbols-rounded" aria-hidden="true">desktop_windows</span>
+            <div>
+              <strong>Phone to desktop</strong>
+              <p>The same NimbleTune experience on your phone, tablet, and computer.</p>
+            </div>
+            <dl class="hero__stats" aria-label="NimbleTune repository statistics">
+              <div><dt>License</dt><dd>GPL-3.0</dd></div>
+              <div><dt>Stars</dt><dd id="repo-stars">—</dd></div>
+              <div><dt>Latest</dt><dd id="repo-latest">Latest</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase -->
+    <section id="desktop" class="showcase" aria-label="NimbleTune app previews">
+      <div class="container">
+        <header class="showcase__heading">
+          <p>Take a look around before you install.<br />Flip between Home, Library, and Player on desktop and mobile.</p>
+          <div class="view-switch" role="group" aria-label="App preview">
+            <button type="button" data-view="home" aria-pressed="true">Home</button>
+            <button type="button" data-view="library" aria-pressed="false">Library</button>
+            <button type="button" data-view="player" aria-pressed="false">Player</button>
+          </div>
+        </header>
+
+        <div class="showcase__mosaic">
+          <figure class="preview-tile preview-tile--desktop" style="--preview-ratio: 1920 / 1000;">
+            <figcaption>
+              <span class="preview-tile__label">
+                <span class="material-symbols-rounded" aria-hidden="true">desktop_windows</span>
+                <strong>Desktop</strong>
+              </span>
+              <span class="preview-tile__detail">Windows / Linux / macOS</span>
+            </figcaption>
+            <button class="preview-tile__screen js-preview-trigger" data-device="desktop" type="button" aria-label="Enlarge Desktop app preview" aria-haspopup="dialog">
+              <div class="screen" id="screen-desktop"></div>
+            </button>
+          </figure>
+
+          <figure class="preview-tile preview-tile--android" style="--preview-ratio: 1272 / 2772;">
+            <figcaption>
+              <span class="preview-tile__label">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C3.52 11.12 1.65 14.07 1.33 17.5h21.34c-.32-3.43-2.19-6.38-5.07-8.02zM7 14.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+                <strong>Android</strong>
+              </span>
+              <span class="preview-tile__detail">Android 7 and newer</span>
+            </figcaption>
+            <button class="preview-tile__screen js-preview-trigger" data-device="android" type="button" aria-label="Enlarge Android app preview" aria-haspopup="dialog">
+              <div class="screen" id="screen-android"></div>
+            </button>
+          </figure>
+
+          <figure class="preview-tile preview-tile--ios" style="--preview-ratio: 1170 / 2532;">
+            <figcaption>
+              <span class="preview-tile__label">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.66-.81 1.11-1.93.99-3.05-.95.04-2.11.63-2.79 1.44-.61.71-1.15 1.85-1 2.95 1.07.08 2.15-.53 2.8-1.34z"/></svg>
+                <strong>iOS</strong>
+              </span>
+              <span class="preview-tile__detail">iOS 17 and newer</span>
+            </figcaption>
+            <button class="preview-tile__screen js-preview-trigger" data-device="ios" type="button" aria-label="Enlarge iOS app preview" aria-haspopup="dialog">
+              <div class="screen" id="screen-ios"></div>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features section-band" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title" class="sr-only">NimbleTune features</h2>
+        <div class="features__grid">
+          <article class="features__card features__card--1">
+            <div class="features__top">
+              <div class="features__icon">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;">
+                  <path d="M0.14645 0.14645C0.23693 0.05596 0.36193 0 0.5 0C0.77614 0 1 0.22386 1 0.5C1 0.61953 1 0.73905 1 0.85858C1 0.93668 0.93668 1 0.85858 1C0.61953 1 0.38047 1 0.14142 1C0.06332 1 0 0.93668 0 0.85858C0 0.73905 0 0.61953 0 0.5C0 0.36193 0.05596 0.23693 0.14645 0.14645Z" fill="var(--md-sys-color-primary)"/>
+                </svg>
+                <span class="features__icon-glyph material-symbols-rounded" style="color:var(--md-sys-color-on-primary);" aria-hidden="true">block</span>
+              </div>
+              <span class="features__label">Ad-free listening</span>
+            </div>
+            <div class="features__copy">
+              <h3>Keep playing with the screen off</h3>
+              <p>Listen to YouTube Music songs and videos without ad breaks, even when you lock your phone or switch apps.</p>
+            </div>
+          </article>
+
+          <article class="features__card features__card--2">
+            <div class="features__top">
+              <div class="features__icon">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;">
+                  <path d="M0.87553 0.91402C0.86773 0.92106 0.85933 0.92742 0.85041 0.93306C0.80464 0.96198 0.74103 0.96178 0.6138 0.96138C0.47652 0.96094 0.33923 0.96051 0.20195 0.96007C0.19245 0.96004 0.18769 0.96003 0.185 0.95994C0.08063 0.95655 0 0.86705 0.00749 0.76289C0.00768 0.76021 0.00816 0.75548 0.00912 0.74602C0.0228 0.61113 0.03647 0.47625 0.05015 0.34136C0.06298 0.21478 0.0694 0.15149 0.10293 0.10898C0.11598 0.09242 0.13176 0.07821 0.14959 0.06694C0.19536 0.03802 0.25897 0.03822 0.3862 0.03862C0.52348 0.03906 0.66077 0.03949 0.79805 0.03993C0.80755 0.03996 0.81231 0.03997 0.815 0.04006C0.91937 0.04345 1 0.13295 0.99251 0.23711C0.99232 0.23979 0.99184 0.24452 0.99088 0.25398C0.9772 0.38887 0.96353 0.52375 0.94985 0.65864C0.93702 0.78522 0.9306 0.84851 0.89707 0.89102C0.89054 0.8993 0.88334 0.90699 0.87553 0.91402Z" fill="var(--md-sys-color-secondary-container)"/>
+                </svg>
+                <span class="features__icon-glyph material-symbols-rounded" style="color:var(--md-sys-color-on-secondary-container);" aria-hidden="true">lyrics</span>
+              </div>
+              <span class="features__label">Synced lyrics</span>
+              <button type="button" class="lyrics-toggle" id="lyrics-toggle" aria-label="Pause lyrics animation" aria-pressed="false">
+                <span class="material-symbols-rounded" aria-hidden="true">pause</span>
+              </button>
+            </div>
+            <div class="features__lyrics" aria-hidden="true">
+              <div class="lyrics-line" style="--line-delay:0s;">
+                <span class="lyrics-word" style="--word:0;">Never</span>
+                <span class="lyrics-word" style="--word:1;">gonna</span>
+                <span class="lyrics-word" style="--word:2;">give</span>
+                <span class="lyrics-word" style="--word:3;">you</span>
+                <span class="lyrics-word" style="--word:4;">up</span>
+              </div>
+              <div class="lyrics-line" style="--line-delay:-6s;">
+                <span class="lyrics-word" style="--word:0;">Never</span>
+                <span class="lyrics-word" style="--word:1;">gonna</span>
+                <span class="lyrics-word" style="--word:2;">let</span>
+                <span class="lyrics-word" style="--word:3;">you</span>
+                <span class="lyrics-word" style="--word:4;">down</span>
+              </div>
+              <div class="lyrics-line" style="--line-delay:-3s;">
+                <span class="lyrics-word" style="--word:0;">Never</span>
+                <span class="lyrics-word" style="--word:1;">gonna</span>
+                <span class="lyrics-word" style="--word:2;">say</span>
+                <span class="lyrics-word" style="--word:3;">goodbye</span>
+              </div>
+            </div>
+            <div class="features__copy">
+              <h3>Follow along, word by word</h3>
+              <p>Read along with timed lyrics, translations, and romanization whenever a track has them.</p>
+            </div>
+          </article>
+
+          <article class="features__card features__card--3">
+            <div class="features__top">
+              <div class="features__icon">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;">
+                  <path d="M0.99691 0.5C0.99691 0.51795 0.99072 0.53589 0.97834 0.55042C0.95303 0.58011 0.92773 0.6098 0.90242 0.6395C0.89181 0.65195 0.8854 0.66742 0.8841 0.68373C0.881 0.72262 0.8779 0.76151 0.87479 0.8004C0.87176 0.83845 0.84154 0.86866 0.80349 0.8717C0.7646 0.8748 0.72571 0.8779 0.68683 0.88101C0.67052 0.88231 0.65504 0.88872 0.64259 0.89933C0.6129 0.92463 0.58321 0.94994 0.55351 0.97524C0.52446 1 0.48173 1 0.45268 0.97524C0.42298 0.94994 0.39329 0.92463 0.3636 0.89933C0.35115 0.88872 0.33567 0.88231 0.31936 0.88101C0.28048 0.8779 0.24159 0.8748 0.2027 0.8717C0.16465 0.86866 0.13443 0.83845 0.1314 0.8004C0.12829 0.76151 0.12519 0.72262 0.12209 0.68373C0.12079 0.66742 0.11437 0.65195 0.10377 0.6395C0.07846 0.6098 0.05316 0.58011 0.02785 0.55042C0.00309 0.52137 0.00309 0.47863 0.02785 0.44958C0.05316 0.41989 0.07846 0.3902 0.10377 0.3605C0.11437 0.34805 0.12079 0.33258 0.12209 0.31627C0.12519 0.27738 0.12829 0.23849 0.1314 0.1996C0.13443 0.16155 0.16465 0.13134 0.2027 0.1283C0.24159 0.1252 0.28048 0.1221 0.31936 0.11899C0.33567 0.11769 0.35115 0.11128 0.3636 0.10067C0.39329 0.07537 0.42298 0.05006 0.45268 0.02476C0.48173 0 0.52446 0 0.55351 0.02476C0.58321 0.05006 0.6129 0.07537 0.64259 0.10067C0.65504 0.11128 0.67052 0.11769 0.68683 0.11899C0.72571 0.1221 0.7646 0.1252 0.80349 0.1283C0.84154 0.13134 0.87176 0.16155 0.87479 0.1996C0.8779 0.23849 0.881 0.27738 0.8841 0.31627C0.8854 0.33258 0.89181 0.34805 0.90242 0.3605C0.92773 0.3902 0.95303 0.41989 0.97834 0.44958C0.99072 0.46411 0.99691 0.48205 0.99691 0.5Z" fill="var(--md-sys-color-tertiary-container)"/>
+                </svg>
+                <span class="features__icon-glyph material-symbols-rounded" style="color:var(--md-sys-color-on-tertiary-container);" aria-hidden="true">groups</span>
+              </div>
+              <span class="features__label">Listen Together</span>
+            </div>
+            <div class="features__copy">
+              <h3>Listen with friends, in sync</h3>
+              <p>Start a room, share a link, and let everyone queue tracks while playback stays matched.</p>
+            </div>
+          </article>
+
+          <article class="features__card features__card--4">
+            <div class="features__top">
+              <div class="features__icon">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;">
+                  <path d="M0.5 0C0.76324 0 0.97663 0.21339 0.97663 0.47663C0.97663 0.5711 0.97663 0.66558 0.97663 0.76005C0.97663 0.90692 0.81913 1 0.69047 0.92916C0.66856 0.9171 0.64665 0.90504 0.62475 0.89298C0.58981 0.87374 0.55058 0.86366 0.5107 0.86366C0.50357 0.86366 0.49643 0.86366 0.4893 0.86366C0.44942 0.86366 0.41019 0.87374 0.37525 0.89298C0.35335 0.90504 0.33144 0.9171 0.30953 0.92916C0.18087 1 0.02337 0.90692 0.02337 0.76005C0.02337 0.66558 0.02337 0.5711 0.02337 0.47663C0.02337 0.21339 0.23676 0 0.5 0Z" fill="var(--md-sys-color-primary-container)"/>
+                </svg>
+                <span class="features__icon-glyph material-symbols-rounded" style="color:var(--md-sys-color-on-primary-container);" aria-hidden="true">devices</span>
+              </div>
+              <span class="features__label">Casting</span>
+            </div>
+            <div class="features__copy">
+              <h3>Send audio to your speakers</h3>
+              <p>Hand off playback to Chromecast, DLNA, and FCast devices straight from the player.</p>
+            </div>
+          </article>
+
+          <article class="features__card features__card--5">
+            <div class="features__top">
+              <div class="features__icon">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;">
+                  <path d="M0.5 0.02182C0.5488 0.02182 0.59759 0.0404 0.63487 0.07755C0.66537 0.10794 0.70524 0.12715 0.74802 0.13204C0.85261 0.14401 0.92781 0.23831 0.91621 0.34294C0.91146 0.38573 0.92131 0.42888 0.94415 0.46537C1 0.5546 0.97316 0.6722 0.88413 0.72836C0.84771 0.75133 0.82012 0.78593 0.80583 0.82654C0.77088 0.92584 0.66221 0.97818 0.56279 0.94358C0.52213 0.92943 0.47787 0.92943 0.43721 0.94358C0.33779 0.97818 0.22912 0.92584 0.19417 0.82654C0.17988 0.78593 0.15229 0.75133 0.11587 0.72836C0.02684 0.6722 0 0.5546 0.05585 0.46537C0.07869 0.42888 0.08854 0.38573 0.08379 0.34294C0.07219 0.23831 0.14739 0.14401 0.25198 0.13204C0.29476 0.12715 0.33463 0.10794 0.36513 0.07755C0.40241 0.0404 0.4512 0.02182 0.5 0.02182Z" fill="var(--md-sys-color-secondary-container)"/>
+                </svg>
+                <span class="features__icon-glyph material-symbols-rounded" style="color:var(--md-sys-color-on-secondary-container);" aria-hidden="true">download_for_offline</span>
+              </div>
+              <span class="features__label">Offline listening</span>
+            </div>
+            <div class="features__copy">
+              <h3>Take your music offline</h3>
+              <p>Download tracks and playlists ahead of time, or cache songs as you listen, so you’re covered without signal.</p>
+            </div>
+          </article>
+
+          <article class="features__card features__card--6">
+            <div class="features__top">
+              <div class="features__icon">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;">
+                  <path d="M0.5 0.04284C0.53375 0.04284 0.56751 0.05304 0.59641 0.07343C0.70374 0.14917 0.81108 0.22491 0.91841 0.30066C0.9759 0.34122 1 0.41468 0.97772 0.48142C0.93726 0.60258 0.89681 0.72374 0.85636 0.84489C0.83397 0.91195 0.77121 0.95716 0.70052 0.95716C0.56684 0.95716 0.43316 0.95716 0.29948 0.95716C0.22879 0.95716 0.16603 0.91195 0.14364 0.84489C0.10319 0.72374 0.06274 0.60258 0.02228 0.48142C0 0.41468 0.0241 0.34122 0.08159 0.30066C0.18892 0.22491 0.29626 0.14917 0.40359 0.07343C0.43249 0.05304 0.46625 0.04284 0.5 0.04284Z" fill="var(--md-sys-color-primary-container)"/>
+                </svg>
+                <span class="features__icon-glyph material-symbols-rounded" style="color:var(--md-sys-color-on-primary-container);" aria-hidden="true">tune</span>
+              </div>
+              <span class="features__label">Audio controls</span>
+            </div>
+            <ul class="features__controls" aria-hidden="true">
+              <li>Tempo<strong>1.10×</strong></li>
+              <li>Pitch<strong>+1 st</strong></li>
+              <li>Sleep timer<strong>30 min</strong></li>
+              <li>Skip silence<strong>On</strong></li>
+              <li>Normalize<strong>On</strong></li>
+            </ul>
+            <div class="features__copy">
+              <h3>Dial in how it sounds</h3>
+              <p>Skip dead air, set a sleep timer, even out volume, tweak tempo and pitch, or shape the sound with an equalizer.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platforms -->
+    <section id="platforms" class="platforms">
+      <div class="container platforms__layout">
+        <header>
+          <h2>Pick your<br /><span>platform</span></h2>
+          <p>Choose your device to grab the right build and quick install steps.</p>
+        </header>
+        <div class="platforms__list">
+          <button type="button" class="js-open-download" data-platform="android" aria-haspopup="dialog">
+            <span class="platforms__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C3.52 11.12 1.65 14.07 1.33 17.5h21.34c-.32-3.43-2.19-6.38-5.07-8.02zM7 14.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+            </span>
+            <span class="platforms__name"><strong>Android</strong><small>Android 7 and newer</small></span>
+          </button>
+          <button type="button" class="js-open-download" data-platform="ios" aria-haspopup="dialog">
+            <span class="platforms__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.66-.81 1.11-1.93.99-3.05-.95.04-2.11.63-2.79 1.44-.61.71-1.15 1.85-1 2.95 1.07.08 2.15-.53 2.8-1.34z"/></svg>
+            </span>
+            <span class="platforms__name"><strong>iOS</strong><small>iOS 17 and newer</small></span>
+          </button>
+          <button type="button" class="js-open-download" data-platform="linux" aria-haspopup="dialog">
+            <span class="platforms__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C9.5 2 8 4 8 6.8c0 1.4.4 2.5.2 3.3-.4 1.3-2.3 3-2.9 5-.4 1.3-.3 2.9.6 3.7.7.7 1.8.8 3.1.9.7.1 1.4.3 3 .3s2.3-.2 3-.3c1.3-.1 2.4-.2 3.1-.9.9-.8 1-2.4.6-3.7-.6-2-2.5-3.7-2.9-5-.2-.8.2-1.9.2-3.3C16 4 14.5 2 12 2z"/></svg>
+            </span>
+            <span class="platforms__name"><strong>Linux</strong><small>Most modern distributions</small></span>
+          </button>
+          <button type="button" class="js-open-download" data-platform="macos" aria-haspopup="dialog">
+            <span class="platforms__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm-2 15h20v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1z"/></svg>
+            </span>
+            <span class="platforms__name"><strong>macOS</strong><small>macOS 15 and newer · Apple silicon and Intel</small></span>
+          </button>
+          <button type="button" class="js-open-download" data-platform="windows" aria-haspopup="dialog">
+            <span class="platforms__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.45L10.94 4.3v7.15H3V5.45zm0 13.1V12.5h7.94v7.15L3 18.55zM12.06 4.15L21 2.8v8.65h-8.94V4.15zm8.94 8.35v8.7l-8.94-1.3V12.5H21z"/></svg>
+            </span>
+            <span class="platforms__name"><strong>Windows</strong><small>Windows 10 and newer</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq section-band">
+      <div class="container faq__layout">
+        <header><h2>Common questions</h2></header>
+        <div>
+          <div class="faq__list">
+            <details class="faq-disclosure">
+              <summary class="faq__question">
+                <h3>Which platforms does NimbleTune run on? <span class="faq__mark material-symbols-rounded" aria-hidden="true">add</span></h3>
+              </summary>
+              <div class="faq__answer">
+                <p>NimbleTune works on Android 7 and newer, iOS 17 and newer, Linux (x64 and ARM64), macOS 15 and newer (Apple silicon and Intel), and Windows 10 and newer (x64 and ARM64). Pick your device in the download window to get the right file.</p>
+                <p><a href="guides.html">Compare clients and install guides</a></p>
+              </div>
+            </details>
+            <details class="faq-disclosure">
+              <summary class="faq__question">
+                <h3>Can I import my library from another YouTube Music client? <span class="faq__mark material-symbols-rounded" aria-hidden="true">add</span></h3>
+              </summary>
+              <div class="faq__answer">
+                <p>Yes. Export a backup from your previous client under Settings &gt; Backup &amp; import, then restore it in NimbleTune. It carries over your library and playlists; offline audio files will need to be downloaded again.</p>
+                <p><a href="guides.html#best-youtube-music-client-android-2026">Switching and upgrading safely on Android</a></p>
+              </div>
+            </details>
+            <details class="faq-disclosure">
+              <summary class="faq__question">
+                <h3>Can I sign in with my YouTube Music account? <span class="faq__mark material-symbols-rounded" aria-hidden="true">add</span></h3>
+              </summary>
+              <div class="faq__answer">
+                <p>Yes. Sign in if you want your playlists, liked songs, albums, and artists synced. Prefer not to? You can listen without signing in or paying for YouTube Music Premium. Audio quality still depends on the streams YouTube makes available to your account.</p>
+                <p><a href="guides.html#youtube-music-without-google-account">Listening without a Google account</a></p>
+              </div>
+            </details>
+            <details class="faq-disclosure">
+              <summary class="faq__question">
+                <h3>Is NimbleTune safe to use? <span class="faq__mark material-symbols-rounded" aria-hidden="true">add</span></h3>
+              </summary>
+              <div class="faq__answer">
+                <p>NimbleTune is open source under GPL-3.0, so anyone can read the code on GitHub. That said, using a third-party client may go against YouTube’s Terms of Service. Use NimbleTune at your own risk.</p>
+              </div>
+            </details>
+            <details class="faq-disclosure">
+              <summary class="faq__question">
+                <h3>Does NimbleTune host or pirate music? <span class="faq__mark material-symbols-rounded" aria-hidden="true">add</span></h3>
+              </summary>
+              <div class="faq__answer">
+                <p>No. NimbleTune does not host, upload, or distribute any music, videos, or other media. It plays streams directly from YouTube Music, just like the official website. It does not bypass DRM, and Premium-only features like higher audio quality still require your own YouTube Music Premium subscription.</p>
+              </div>
+            </details>
+          </div>
+          <a href="faq.html" class="btn btn-tonal faq__more">
+            Read the full FAQ <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section class="download" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download__panel">
+          <div class="download__copy">
+            <h2 id="download-title">Ready to <span>listen?</span></h2>
+            <p>Grab the latest build for your device straight from GitHub Releases.</p>
+          </div>
+          <div class="download__actions">
+            <button type="button" class="btn btn-filled btn-lg js-open-download" aria-haspopup="dialog">
+              <span class="material-symbols-rounded" aria-hidden="true">download</span> Download NimbleTune
+            </button>
+            <a href="https://github.com/gumlaybeg/NimbleTune" class="btn btn-outlined" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-rounded" aria-hidden="true">code</span> View source
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a href="index.html" class="footer__brand" aria-label="NimbleTune home">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="18" fill="#0c5242"/>
+            <path d="M23 44V22.5c0-1.9 1.3-3.5 3.2-3.9l17-3.5c2.5-.5 4.8 1.4 4.8 4v18.4" stroke="#6ee7c8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23 27.5l25-5" stroke="#f2c968" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="19" cy="44" r="6" fill="#6ee7c8"/>
+            <circle cx="44" cy="38" r="6" fill="#6ee7c8"/>
+          </svg>
+          <strong>NimbleTune</strong>
+        </a>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="https://github.com/gumlaybeg/NimbleTune" target="_blank" rel="noopener noreferrer">Source <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span></a>
+        <a href="https://github.com/gumlaybeg/NimbleTune/releases" target="_blank" rel="noopener noreferrer">Releases <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span></a>
+        <a href="https://github.com/gumlaybeg/NimbleTune/issues" target="_blank" rel="noopener noreferrer">Issues <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span></a>
+        <a href="guides.html">Guides</a>
+        <a href="faq.html">FAQ</a>
+        <a href="sync.html">Lyrics sync</a>
+        <a href="faq.html#privacy">Privacy</a>
+        <a href="https://github.com/gumlaybeg/NimbleTune/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span></a>
+      </nav>
+      <div class="footer__bottom">
+        <p>NimbleTune does not host, upload, or distribute any music, videos, or other media. It plays streams directly from YouTube Music, just like the official website. It does not bypass DRM, and Premium-only features like higher audio quality still require your own YouTube Music Premium subscription.</p>
+        <p>NimbleTune is an independent open-source project and isn’t affiliated with Google LLC. YouTube and YouTube Music are trademarks of Google LLC.</p>
+        <p>Built by <a href="https://github.com/gumlaybeg" target="_blank" rel="noopener noreferrer">gumlaybeg</a> and contributors.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // 1. Mobile Navigation Drawer
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const drawer = document.getElementById("mobile-navigation");
+      menuBtn?.addEventListener("click", () => {
+        const open = drawer.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      drawer?.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("click", () => {
+          drawer.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // 2. Lyrics Animation Toggle
+      const featuresSection = document.getElementById("features");
+      const lyricsToggle = document.getElementById("lyrics-toggle");
+      lyricsToggle?.addEventListener("click", () => {
+        const paused = featuresSection.classList.toggle("is-paused");
+        lyricsToggle.setAttribute("aria-pressed", String(paused));
+        lyricsToggle.setAttribute("aria-label", paused ? "Play lyrics animation" : "Pause lyrics animation");
+        lyricsToggle.querySelector(".material-symbols-rounded").textContent = paused ? "play_arrow" : "pause";
+      });
+
+      // 3. Showcase Interactive UI Previews
+      const buildScreenHTML = (device, view) => {
+        const isDesktop = device === "desktop";
+        const art1 = "linear-gradient(135deg,#0c5242,#6ee7c8)";
+        const art2 = "linear-gradient(135deg,#4d3e08,#f2c968)";
+        const art3 = "linear-gradient(135deg,#733023,#ffae9d)";
+        const art4 = "linear-gradient(135deg,#1d3557,#72efdd)";
+
+        if (view === "home") {
+          if (isDesktop) {
+            return `
+              <div class="ui-app ui-app--desktop">
+                <div class="ui-topbar">
+                  <div class="ui-brand"><span class="ui-dot"></span>NimbleTune</div>
+                  <div class="ui-search">Search songs, albums, artists…</div>
+                  <div class="ui-chips">
+                    <span class="ui-chip ui-chip--active">All</span>
+                    <span class="ui-chip">Energize</span>
+                    <span class="ui-chip">Focus</span>
+                    <span class="ui-chip">Relax</span>
+                  </div>
+                </div>
+                <div class="ui-desktop-body">
+                  <div class="ui-sidebar">
+                    <div class="ui-navitem ui-navitem--on">Home</div>
+                    <div class="ui-navitem">Explore</div>
+                    <div class="ui-navitem">Library</div>
+                    <div class="ui-navitem">Together</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:1.5cqw;min-height:0;">
+                    <div class="ui-section-title">Quick picks</div>
+                    <div class="ui-grid">
+                      <div class="ui-card"><div class="ui-art" style="background:${art1}"></div><div class="ui-title">Midnight Pulse</div><div class="ui-sub">Aurora Lane</div></div>
+                      <div class="ui-card"><div class="ui-art" style="background:${art2}"></div><div class="ui-title">Solar Echoes</div><div class="ui-sub">Velvet Horizon</div></div>
+                      <div class="ui-card"><div class="ui-art" style="background:${art3}"></div><div class="ui-title">Paper Lanterns</div><div class="ui-sub">Kaito</div></div>
+                      <div class="ui-card"><div class="ui-art" style="background:${art4}"></div><div class="ui-title">Glass Drift</div><div class="ui-sub">Nora Vale</div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ui-miniplayer">
+                  <div style="display:flex;align-items:center;gap:.8em;"><div class="ui-row-art" style="background:${art1}"></div><div><div class="ui-title">Midnight Pulse</div><div class="ui-sub">Aurora Lane · 2:14 / 3:42</div></div></div>
+                  <div class="ui-playbtn">▶</div>
+                </div>
+              </div>`;
+          }
+          return `
+            <div class="ui-app">
+              <div class="ui-topbar"><div class="ui-brand"><span class="ui-dot"></span>Home</div><span class="ui-badge">v1.0</span></div>
+              <div class="ui-chips"><span class="ui-chip ui-chip--active">Speed dial</span><span class="ui-chip">Focus</span><span class="ui-chip">Workout</span></div>
+              <div class="ui-grid ui-grid--mobile">
+                <div class="ui-card"><div class="ui-art" style="background:${art1}"></div><div class="ui-title">Midnight Pulse</div><div class="ui-sub">Aurora Lane</div></div>
+                <div class="ui-card"><div class="ui-art" style="background:${art2}"></div><div class="ui-title">Solar Echoes</div><div class="ui-sub">Velvet Horizon</div></div>
+                <div class="ui-card"><div class="ui-art" style="background:${art3}"></div><div class="ui-title">Paper Lanterns</div><div class="ui-sub">Kaito</div></div>
+                <div class="ui-card"><div class="ui-art" style="background:${art4}"></div><div class="ui-title">Glass Drift</div><div class="ui-sub">Nora Vale</div></div>
+              </div>
+              <div class="ui-miniplayer">
+                <div><div class="ui-title">Midnight Pulse</div><div class="ui-sub">Aurora Lane</div></div>
+                <div class="ui-playbtn">▶</div>
+              </div>
+              <div class="ui-bottom-nav"><strong>Home</strong><span>Search</span><span>Library</span></div>
+            </div>`;
+        }
+
+        if (view === "library") {
+          const rows = `
+            <div class="ui-rows">
+              <div class="ui-row"><div class="ui-row-art" style="background:${art1}"></div><div><div class="ui-title">Liked Songs</div><div class="ui-sub">342 tracks</div></div><span class="ui-badge">Offline</span></div>
+              <div class="ui-row"><div class="ui-row-art" style="background:${art2}"></div><div><div class="ui-title">Night Drive Mix</div><div class="ui-sub">Playlist · 48 tracks</div></div><span class="ui-badge">Offline</span></div>
+              <div class="ui-row"><div class="ui-row-art" style="background:${art3}"></div><div><div class="ui-title">Deep Focus</div><div class="ui-sub">Playlist · 29 tracks</div></div><span class="ui-badge">Synced</span></div>
+              <div class="ui-row"><div class="ui-row-art" style="background:${art4}"></div><div><div class="ui-title">Imported from Spotify</div><div class="ui-sub">Playlist · 64 tracks</div></div><span class="ui-badge">Local</span></div>
+            </div>`;
+          if (isDesktop) {
+            return `
+              <div class="ui-app ui-app--desktop">
+                <div class="ui-topbar">
+                  <div class="ui-brand"><span class="ui-dot"></span>Library</div>
+                  <div class="ui-chips"><span class="ui-chip ui-chip--active">Playlists</span><span class="ui-chip">Songs</span><span class="ui-chip">Albums</span><span class="ui-chip">Downloaded</span></div>
+                </div>
+                <div class="ui-desktop-body">
+                  <div class="ui-sidebar">
+                    <div class="ui-navitem">Home</div>
+                    <div class="ui-navitem">Explore</div>
+                    <div class="ui-navitem ui-navitem--on">Library</div>
+                    <div class="ui-navitem">Together</div>
+                  </div>
+                  ${rows}
+                </div>
+                <div class="ui-miniplayer">
+                  <div><div class="ui-title">Night Drive Mix</div><div class="ui-sub">48 tracks cached offline</div></div>
+                  <div class="ui-playbtn">▶</div>
+                </div>
+              </div>`;
+          }
+          return `
+            <div class="ui-app">
+              <div class="ui-topbar"><div class="ui-brand"><span class="ui-dot"></span>Library</div></div>
+              <div class="ui-chips"><span class="ui-chip ui-chip--active">Playlists</span><span class="ui-chip">Downloaded</span><span class="ui-chip">Albums</span></div>
+              ${rows}
+              <div class="ui-bottom-nav"><span>Home</span><span>Search</span><strong>Library</strong></div>
+            </div>`;
+        }
+
+        // Player view
+        if (isDesktop) {
+          return `
+            <div class="ui-app ui-app--desktop" style="background:radial-gradient(circle at 30% 35%, rgba(110,231,200,.22), transparent 60%), #0b1015;">
+              <div class="ui-topbar"><div class="ui-brand"><span class="ui-dot"></span>Now Playing</div><span class="ui-badge">Lyrics Sync</span></div>
+              <div class="ui-player-desktop">
+                <div style="display:flex;flex-direction:column;gap:1em;">
+                  <div class="ui-cover-lg" style="background:${art1};"></div>
+                  <div style="text-align:center;"><div class="ui-title" style="font-size:1.25em;">Midnight Pulse</div><div class="ui-sub">Aurora Lane</div></div>
+                  <div class="ui-bar"><span></span></div>
+                </div>
+                <div class="ui-lyrics-box">
+                  <div class="ui-lyrics-dim">Neon lights across the bay</div>
+                  <div class="ui-lyrics-hi">Moving fast without delay</div>
+                  <div class="ui-lyrics-dim">Every rhythm finds its way</div>
+                  <div class="ui-lyrics-dim">Till the morning breaks</div>
+                </div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="ui-app" style="background:radial-gradient(circle at 50% 25%, rgba(110,231,200,.24), transparent 65%), #0b1015;">
+            <div class="ui-topbar"><span style="opacity:.7;">▾</span><span class="ui-sub">Playing from Speed dial</span><span class="ui-badge">Cast</span></div>
+            <div class="ui-player-full">
+              <div class="ui-cover-lg" style="background:${art1};"></div>
+              <div>
+                <div class="ui-title" style="font-size:1.3em;">Midnight Pulse</div>
+                <div class="ui-sub">Aurora Lane</div>
+                <div class="ui-bar"><span></span></div>
+              </div>
+              <div style="display:flex;justify-content:space-around;align-items:center;">
+                <span>⏮</span>
+                <div class="ui-playbtn" style="width:3em;height:3em;">❚❚</div>
+                <span>⏭</span>
+              </div>
+              <div class="ui-chips" style="justify-content:center;"><span class="ui-chip ui-chip--active">Lyrics</span><span class="ui-chip">Up Next</span><span class="ui-chip">Audio</span></div>
+            </div>
+          </div>`;
+      };
+
+      let currentView = "home";
+      const renderAllScreens = () => {
+        document.getElementById("screen-desktop").innerHTML = buildScreenHTML("desktop", currentView);
+        document.getElementById("screen-android").innerHTML = buildScreenHTML("android", currentView);
+        document.getElementById("screen-ios").innerHTML = buildScreenHTML("ios", currentView);
+      };
+      renderAllScreens();
+
+      document.querySelectorAll(".view-switch button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentView = btn.dataset.view;
+          document.querySelectorAll(".view-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderAllScreens();
+        });
+      });
+
+      const previewDialog = document.getElementById("preview-dialog");
+      const previewStage = document.getElementById("preview-dialog-stage");
+      document.querySelectorAll(".js-preview-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const device = trigger.dataset.device;
+          const ratios = { desktop: "1920 / 1000", android: "1272 / 2772", ios: "1170 / 2532" };
+          previewStage.style.setProperty("--preview-ratio", ratios[device]);
+          previewStage.innerHTML = `<div class="screen">${buildScreenHTML(device, currentView)}</div>`;
+          previewDialog.showModal();
+        });
+      });
+
+      // 4. Download Dialog & GitHub Releases Integration
+      const platformData = {
+        android: {
+          title: "Android",
+          subtitle: "Android 7 and newer · APK",
+          variants: [
+            { id: "universal", label: "Universal APK", match: (n) => /nimbletune.*\.apk$/i.test(n) && !/cast|izzy/i.test(n) || /\.apk$/i.test(n) },
+            { id: "cast", label: "With Google Cast", match: (n) => /cast.*\.apk$/i.test(n) }
+          ],
+          steps: [
+            "Download the APK file.",
+            "If Android asks, allow installs from your browser or file manager.",
+            "Tap the APK and follow the prompts to install."
+          ]
+        },
+        ios: {
+          title: "iOS",
+          subtitle: "iOS 17 and newer · IPA",
+          variants: [{ id: "ipa", label: "Universal IPA", match: (n) => /\.ipa$/i.test(n) }],
+          steps: [
+            "Download the IPA file onto your iPhone, iPad, or computer.",
+            "Install it using SideStore, AltStore, or Sideloadly.",
+            "Open NimbleTune and trust your developer profile in iOS Settings if prompted."
+          ]
+        },
+        linux: {
+          title: "Linux",
+          subtitle: "Modern distributions · AppImage",
+          variants: [
+            { id: "x64", label: "x64 (Intel/AMD)", match: (n) => /linux.*(x64|x86_64).*\.appimage$/i.test(n) || /\.appimage$/i.test(n) },
+            { id: "arm64", label: "ARM64", match: (n) => /linux.*(arm64|aarch64).*\.appimage$/i.test(n) }
+          ],
+          steps: [
+            "Download the AppImage matching your CPU.",
+            "Mark it executable: chmod +x NimbleTune*.AppImage.",
+            "Run the AppImage directly or integrate it with AppImageLauncher."
+          ]
+        },
+        macos: {
+          title: "macOS",
+          subtitle: "macOS 15 and newer · DMG",
+          variants: [
+            { id: "arm64", label: "Apple silicon (arm64)", match: (n) => /mac.*arm64.*\.dmg$/i.test(n) || /\.dmg$/i.test(n) },
+            { id: "x64", label: "Intel (x64)", match: (n) => /mac.*(x64|x86_64).*\.dmg$/i.test(n) }
+          ],
+          steps: [
+            "Download the DMG for your Mac architecture.",
+            "Open the DMG and drag NimbleTune into Applications.",
+            "Right-click > Open on first launch if macOS asks to confirm."
+          ]
+        },
+        windows: {
+          title: "Windows",
+          subtitle: "Windows 10 and newer · Installer or ZIP",
+          variants: [
+            { id: "x64-exe", label: "x64 Installer (.exe)", match: (n) => /windows.*x64.*\.exe$/i.test(n) || /\.exe$/i.test(n) },
+            { id: "x64-zip", label: "x64 Portable (.zip)", match: (n) => /windows.*\.zip$/i.test(n) && !/arm64/i.test(n) },
+            { id: "arm64-zip", label: "ARM64 Portable (.zip)", match: (n) => /windows.*arm64.*\.zip$/i.test(n) }
+          ],
+          steps: [
+            "Download the installer or portable ZIP.",
+            "Run the installer (or extract the ZIP and run NimbleTune.exe).",
+            "Allow SmartScreen if Windows asks about an open-source app."
+          ]
+        }
+      };
+
+      let latestRelease = null;
+      let activePlatform = "android";
+      let activeVariantIdx = 0;
+
+      const dlDialog = document.getElementById("download-dialog");
+      const dlArchWrap = document.getElementById("dl-arch-wrap");
+      const dlArchButtons = document.getElementById("dl-arch-buttons");
+      const dlSelectedIcon = document.getElementById("dl-selected-icon");
+      const dlSelectedTitle = document.getElementById("dl-selected-title");
+      const dlSelectedSub = document.getElementById("dl-selected-sub");
+      const dlSteps = document.getElementById("dl-steps");
+      const dlStatus = document.getElementById("dl-status");
+      const dlPrimaryLink = document.getElementById("dl-primary-link");
+      const dlPrimaryLabel = document.getElementById("dl-primary-label");
+      const dlNoticeBtn = document.getElementById("dl-notice-btn");
+      const dlNoticeBox = document.getElementById("dl-notice-box");
+      const dlNoticeDismiss = document.getElementById("dl-notice-dismiss");
+
+      dlNoticeBtn?.addEventListener("click", () => { dlNoticeBox.hidden = !dlNoticeBox.hidden; });
+      dlNoticeDismiss?.addEventListener("click", () => { dlNoticeBox.hidden = true; });
+
+      const renderDownloadSelection = () => {
+        const cfg = platformData[activePlatform];
+        const variant = cfg.variants[activeVariantIdx] || cfg.variants[0];
+
+        document.querySelectorAll("#dl-platform-group button").forEach((btn) => {
+          const isMatch = btn.dataset.platform === activePlatform;
+          btn.setAttribute("aria-pressed", String(isMatch));
+          const check = btn.querySelector(".dl-check");
+          if (check) check.hidden = !isMatch;
+          if (isMatch) {
+            dlSelectedIcon.innerHTML = btn.querySelector("svg").outerHTML;
+          }
+        });
+
+        dlArchWrap.style.display = cfg.variants.length > 1 ? "flex" : "none";
+        dlArchButtons.innerHTML = "";
+        cfg.variants.forEach((v, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = v.label;
+          b.setAttribute("aria-pressed", String(idx === activeVariantIdx));
+          b.addEventListener("click", () => {
+            activeVariantIdx = idx;
+            renderDownloadSelection();
+          });
+          dlArchButtons.appendChild(b);
+        });
+
+        dlSelectedTitle.textContent = `${cfg.title} · ${variant.label}`;
+        dlSelectedSub.textContent = cfg.subtitle;
+        dlSteps.innerHTML = cfg.steps.map((s) => `<li>${s}</li>`).join("");
+
+        const asset = latestRelease?.assets?.find((a) => variant.match(a.name));
+        if (asset) {
+          const mb = (asset.size / (1024 * 1024)).toFixed(1);
+          dlStatus.textContent = `${latestRelease.tag_name} · ${asset.name} (${mb} MB)`;
+          dlPrimaryLink.href = asset.browser_download_url;
+          dlPrimaryLabel.textContent = `Download ${variant.label}`;
+        } else {
+          dlStatus.textContent = latestRelease
+            ? `Check all ${latestRelease.tag_name} release files on GitHub.`
+            : "Check available builds and release notes on GitHub.";
+          dlPrimaryLink.href = "https://github.com/gumlaybeg/NimbleTune/releases";
+          dlPrimaryLabel.textContent = "Browse release files";
+        }
+      };
+
+      document.querySelectorAll("#dl-platform-group button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePlatform = btn.dataset.platform;
+          activeVariantIdx = 0;
+          renderDownloadSelection();
+        });
+      });
+
+      document.querySelectorAll(".js-open-download").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          if (trigger.dataset.platform && platformData[trigger.dataset.platform]) {
+            activePlatform = trigger.dataset.platform;
+            activeVariantIdx = 0;
+          }
+          renderDownloadSelection();
+          dlDialog.showModal();
+        });
+      });
+
+      dlDialog?.addEventListener("click", (e) => {
+        if (e.target === dlDialog) dlDialog.close();
+      });
+      previewDialog?.addEventListener("click", (e) => {
+        if (e.target === previewDialog) previewDialog.close();
+      });
+
+      // Fetch GitHub repo & latest release info dynamically
+      fetch("https://api.github.com/repos/gumlaybeg/NimbleTune")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((repo) => {
+          if (repo && typeof repo.stargazers_count === "number") {
+            document.getElementById("repo-stars").textContent = repo.stargazers_count.toLocaleString();
+          }
+        })
+        .catch(() => {});
+
+      fetch("https://api.github.com/repos/gumlaybeg/NimbleTune/releases/latest")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rel) => {
+          if (rel && rel.tag_name) {
+            latestRelease = rel;
+            document.getElementById("repo-latest").textContent = rel.tag_name;
+            if (dlDialog.open) renderDownloadSelection();
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>
