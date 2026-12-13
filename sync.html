@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#161b21" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="description" content="Time lyrics line by line or word by word right in your browser, then export to LRC, Enhanced LRC, TTML, or NimbleTune JSON." />
+  <meta property="og:title" content="Lyrics sync · NimbleTune" />
+  <meta property="og:description" content="Time lyrics line by line or word by word right in your browser, then export to LRC, Enhanced LRC, TTML, or NimbleTune JSON." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NimbleTune" />
+  <title>Lyrics sync · NimbleTune</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='18' fill='%230c5242'/%3E%3Cpath d='M23 44V22.5c0-1.9 1.3-3.5 3.2-3.9l17-3.5c2.5-.5 4.8 1.4 4.8 4v18.4' fill='none' stroke='%236ee7c8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 27.5l25-5' fill='none' stroke='%23ffd166' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='44' r='6' fill='%236ee7c8'/%3E%3Ccircle cx='44' cy='38' r='6' fill='%236ee7c8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..850&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --md-sys-color-surface: #0f1216;
+      --md-sys-color-surface-container-lowest: #080a0d;
+      --md-sys-color-surface-container-low: #161b21;
+      --md-sys-color-surface-container: #1d232b;
+      --md-sys-color-surface-container-high: #262e38;
+      --md-sys-color-surface-container-highest: #313b47;
+      --md-sys-color-on-surface: #e3e8ef;
+      --md-sys-color-on-surface-variant: #bec7d3;
+      --md-sys-color-primary: #6ee7c8;
+      --md-sys-color-on-primary: #00382c;
+      --md-sys-color-primary-container: #0c5242;
+      --md-sys-color-on-primary-container: #b5fce5;
+      --md-sys-color-secondary: #f2c968;
+      --md-sys-color-on-secondary: #3b2d00;
+      --md-sys-color-secondary-container: #4d3e08;
+      --md-sys-color-on-secondary-container: #ffe7a3;
+      --md-sys-color-tertiary: #ffae9d;
+      --md-sys-color-tertiary-container: #733023;
+      --md-sys-color-on-tertiary-container: #ffdad2;
+      --md-sys-color-outline: #8d97a5;
+      --md-sys-color-outline-variant: #414956;
+      --md-sys-color-error: #ffb4ab;
+      --md-sys-color-error-container: #93000a;
+      --md-sys-color-on-error-container: #ffdad6;
+      --md-sys-color-scrim: #000;
+      --md-sys-shape-corner-large-increased: 20px;
+      --md-sys-shape-corner-full: 999px;
+      --md-motion-spatial-fast: .35s cubic-bezier(.42, 1.67, .21, .9);
+      --md-motion-effects-fast: .15s cubic-bezier(.31, .94, .34, 1);
+      --md-ref-typeface: "Google Sans Flex", system-ui, -apple-system, sans-serif;
+      --md-sys-typescale-display-medium: 500 clamp(2.6rem, 1rem + 4vw, 5rem) / .98 var(--md-ref-typeface);
+      --md-sys-typescale-display-medium-tracking: -.03em;
+      --md-sys-typescale-headline-small: 600 1.5rem / 1.2 var(--md-ref-typeface);
+      --md-sys-typescale-title-large: 620 1.25rem / 1.3 var(--md-ref-typeface);
+      --md-sys-typescale-title-medium: 620 1.0625rem / 1.4 var(--md-ref-typeface);
+      --md-sys-typescale-title-small: 620 .875rem / 1.35 var(--md-ref-typeface);
+      --md-sys-typescale-body-large: 400 clamp(1.0625rem, .95rem + .3vw, 1.1875rem) / 1.6 var(--md-ref-typeface);
+      --md-sys-typescale-body-medium: 400 .9375rem / 1.6 var(--md-ref-typeface);
+      --md-sys-typescale-body-small: 400 .75rem / 1.45 var(--md-ref-typeface);
+      --md-sys-typescale-label-large: 600 .875rem / 1.25 var(--md-ref-typeface);
+      --md-sys-typescale-label-medium: 600 .75rem / 1.33 var(--md-ref-typeface);
+      --md-sys-typescale-label-small: 650 .6875rem / 1.45 var(--md-ref-typeface);
+      --md-sys-typescale-label-small-tracking: .08em;
+    }
+    *, *:before, *:after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scrollbar-gutter: stable; }
+    body { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font: 400 1rem / 1.5 var(--md-ref-typeface); overflow-x: hidden; }
+    button, a, input, select, textarea { font: inherit; }
+    svg { max-width: 100%; display: block; }
+    :focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 3px; }
+    .container { width: min(100% - 40px, 1240px); margin-inline: auto; }
+    .sr-only { clip-path: inset(50%); white-space: nowrap; width: 1px; height: 1px; padding: 0; position: absolute; overflow: hidden; }
+    .skip-link { z-index: 1000; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); font: var(--md-sys-typescale-label-large); padding: 12px 18px; text-decoration: none; position: fixed; top: 12px; left: 12px; transform: translateY(-180%); }
+    .skip-link:focus { transform: translateY(0); }
+    .material-symbols-rounded { font-feature-settings: "liga"; white-space: nowrap; -webkit-user-select: none; user-select: none; flex: none; justify-content: center; align-items: center; font-family: "Material Symbols Rounded"; font-size: 24px; font-weight: 400; line-height: 1; display: inline-flex; }
+
+    .section-label { border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-high); min-height: 32px; color: var(--md-sys-color-primary); font: var(--md-sys-typescale-label-small); letter-spacing: var(--md-sys-typescale-label-small-tracking); align-items: center; gap: 8px; padding: 6px 12px; display: inline-flex; text-transform: uppercase; }
+    .btn { min-height: 44px; color: inherit; cursor: pointer; font: var(--md-sys-typescale-label-large); font-variation-settings: "ROND" 100; white-space: nowrap; border: 0; border-radius: 28px; justify-content: center; align-items: center; gap: 9px; padding: 10px 20px; text-decoration: none; display: inline-flex; transition: border-radius var(--md-motion-spatial-fast); }
+    .btn:active { border-radius: 12px; }
+    .btn .material-symbols-rounded { font-size: 20px; }
+    .btn-filled { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+    .btn-tonal { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+    .btn-outlined { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-primary); }
+    .btn-lg { min-height: 56px; font: var(--md-sys-typescale-title-medium); padding: 14px 26px; }
+    .btn:disabled, .icon-button:disabled { opacity: .38; cursor: not-allowed; }
+    .icon-button { background: var(--md-sys-color-surface-container-high); width: 48px; height: 48px; color: var(--md-sys-color-on-surface); cursor: pointer; border: 0; border-radius: 24px; justify-content: center; align-items: center; display: inline-flex; }
+
+    .sync { background: var(--md-sys-color-surface); min-height: 100vh; padding-bottom: 64px; }
+    .sync--dragging { outline: 3px dashed var(--md-sys-color-primary); outline-offset: -12px; }
+    .sync__inner { max-width: 1240px; }
+    .sync__nav { justify-content: space-between; align-items: center; gap: 12px; min-height: 80px; display: flex; }
+    .sync__nav-actions { gap: 8px; display: flex; align-items: center; }
+    .sync__brand { color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-title-large); align-items: center; gap: 10px; text-decoration: none; display: inline-flex; }
+    .sync__brand > span { background: var(--md-sys-color-primary-container); border-radius: 16px 16px 8px; place-items: center; width: 44px; height: 44px; display: grid; }
+    .sync__brand svg { width: 28px; height: 28px; }
+
+    .sync-file { position: relative; overflow: hidden; }
+    .sync-file input { opacity: 0; cursor: pointer; position: absolute; inset: 0; }
+    .sync-setup__hero { background: var(--md-sys-color-surface-container-low); border-radius: 44px 44px 16px; padding: clamp(28px, 5vw, 56px); }
+    .sync-setup h1 { max-width: 820px; font: var(--md-sys-typescale-display-medium); letter-spacing: var(--md-sys-typescale-display-medium-tracking); margin: 22px 0 18px; }
+    .sync-setup h1 span { color: var(--md-sys-color-primary); font-weight: 820; font-variation-settings: "ROND" 100; }
+    .sync-setup__hero > p:last-child { max-width: 620px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-large); }
+
+    .sync-setup__draft { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-radius: 16px 36px 36px; align-items: center; gap: 18px; margin-top: 12px; padding: 20px 24px; display: flex; flex-wrap: wrap; }
+    .sync-setup__draft > div { flex: 1; min-width: 200px; }
+    .sync-setup__draft h2 { font: var(--md-sys-typescale-title-medium); }
+    .sync-setup__draft p { opacity: .82; font: var(--md-sys-typescale-body-medium); }
+
+    .sync-setup__steps { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; margin-top: 12px; display: grid; }
+    .sync-setup__card { background: var(--md-sys-color-surface-container-high); border-radius: 40px 40px 16px; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; padding: 28px; display: flex; }
+    .sync-setup__card--audio { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+    .sync-setup__card--lyrics { border-radius: 40px 16px 40px 40px; }
+    .sync-setup__step { justify-content: space-between; align-items: center; width: 100%; margin-bottom: 12px; display: flex; }
+    .sync-setup__step > span { border-radius: var(--md-sys-shape-corner-large-increased); background: rgba(255,255,255,.12); width: 52px; height: 52px; font-size: 28px; display: grid; place-items: center; }
+    .sync-setup__step small { border-radius: var(--md-sys-shape-corner-full); background: rgba(255,255,255,.1); font: var(--md-sys-typescale-label-small); letter-spacing: var(--md-sys-typescale-label-small-tracking); padding: 7px 12px; text-transform: uppercase; }
+    .sync-setup__card h2 { font: var(--md-sys-typescale-headline-small); }
+    .sync-setup__card > p { opacity: .82; font: var(--md-sys-typescale-body-medium); }
+    .sync-setup__card--audio .btn-filled { background: var(--md-sys-color-on-tertiary-container); color: var(--md-sys-color-tertiary-container); margin-top: auto; }
+    .sync-setup__file { font: var(--md-sys-typescale-label-large); align-items: center; gap: 8px; display: flex; word-break: break-all; }
+
+    .sync-setup textarea, .sync-setup select, .sync-dock input[type="number"] {
+      border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface-container-lowest);
+      width: 100%; min-height: 44px; color: var(--md-sys-color-on-surface); border-radius: 14px; padding: 12px 14px;
+    }
+    .sync-setup textarea { resize: vertical; min-height: 200px; font: .875rem / 1.55 ui-monospace, monospace; }
+    .sync-setup__row { flex-wrap: wrap; align-items: flex-end; gap: 12px; width: 100%; display: flex; }
+    .sync-setup__format { min-width: 200px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-medium); flex: 1; gap: 4px; display: grid; }
+    .sync-setup__start { flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 20px; display: flex; }
+    .sync-setup__start p { min-width: 240px; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); flex: 1; }
+
+    /* Workspace */
+    .sync-workspace { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; gap: 16px; display: grid; }
+    .sync-lyrics__header { z-index: 2; background: var(--md-sys-color-surface); flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px 14px; display: flex; position: sticky; top: 0; }
+    .sync-lyrics__header h1 { font: var(--md-sys-typescale-title-large); }
+    .sync-lyrics__header p { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+    .sync-segmented { border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-high); padding: 4px; display: flex; }
+    .sync-segmented button { border-radius: var(--md-sys-shape-corner-full); min-height: 40px; color: var(--md-sys-color-on-surface-variant); cursor: pointer; font: var(--md-sys-typescale-label-large); background: transparent; border: 0; align-items: center; gap: 6px; padding: 8px 14px; display: inline-flex; }
+    .sync-segmented button[aria-pressed="true"] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+
+    .sync-lyrics__list { gap: 2px; padding: 0; display: grid; }
+    .sync-line { cursor: pointer; scroll-margin: 140px 0 280px; transition: background-color var(--md-motion-effects-fast); border-radius: 20px; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px; padding: 12px 14px; list-style: none; display: grid; }
+    .sync-line--current { background: var(--md-sys-color-surface-container-high); }
+    .sync-line__time { border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-surface-container-highest); min-width: 82px; min-height: 36px; color: var(--md-sys-color-on-surface); cursor: pointer; font-variant-numeric: tabular-nums; border: 0; padding: 6px 10px; font: 600 .8125rem / 1.5 ui-monospace, monospace; }
+    .sync-line__time:disabled { color: var(--md-sys-color-outline); cursor: inherit; outline: 1px dashed var(--md-sys-color-outline-variant); background: transparent; }
+    .sync-line--current .sync-line__time:not(:disabled) { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+    .sync-line__body { min-width: 0; padding-top: 4px; }
+    .sync-line__text { color: var(--md-sys-color-on-surface-variant); font: 500 1.1875rem / 1.4 var(--md-ref-typeface); overflow-wrap: anywhere; }
+    .sync-line--current .sync-line__text, .sync-line--active .sync-line__text { color: var(--md-sys-color-on-surface); }
+    .sync-line--active .sync-line__text { font-weight: 700; }
+    .sync-word--done { color: var(--md-sys-color-primary); }
+    .sync-word--next { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); border-radius: 6px; padding-inline: 3px; }
+    .sync-tools { flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; padding: 0 10px 0 110px; list-style: none; display: flex; }
+    .sync-tool { border: 1px solid var(--md-sys-color-outline-variant); min-height: 38px; color: var(--md-sys-color-on-surface); cursor: pointer; font: var(--md-sys-typescale-label-medium); background: transparent; border-radius: 12px; align-items: center; gap: 6px; padding: 6px 12px; display: inline-flex; }
+
+    /* Dock */
+    .sync-dock { background: var(--md-sys-color-surface-container); border-radius: 32px 32px 12px; gap: 14px; padding: 20px; display: grid; position: sticky; top: 16px; }
+    .sync-dock__audio { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); font: var(--md-sys-typescale-body-medium); border-radius: 18px; justify-items: start; gap: 10px; padding: 14px 16px; display: grid; }
+    .sync-player { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; display: grid; }
+    .sync-player__time { color: var(--md-sys-color-on-surface-variant); font-variant-numeric: tabular-nums; font: 600 .8125rem / 1 ui-monospace, monospace; }
+    .sync-player__seek { width: 100%; height: 32px; accent-color: var(--md-sys-color-primary); }
+    .sync-transport { justify-content: space-between; align-items: center; gap: 6px; display: flex; }
+    .sync-transport__play { background: var(--md-sys-color-primary); width: 64px; height: 56px; color: var(--md-sys-color-on-primary); border-radius: 20px; }
+    .sync-transport__play .material-symbols-rounded { font-size: 32px; }
+    .sync-transport__rate { background: var(--md-sys-color-surface-container-high); border-radius: 24px; align-items: center; gap: 2px; height: 48px; padding-left: 10px; display: inline-flex; }
+    .sync-transport__rate select { height: 100%; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-label-large); background: transparent; border: 0; padding: 0 10px 0 4px; }
+
+    .sync-pad {
+      background: var(--md-sys-color-secondary-container); min-height: 148px;
+      color: var(--md-sys-color-on-secondary-container); cursor: pointer; text-align: left;
+      touch-action: none; user-select: none; border: 0; border-radius: 28px;
+      align-content: center; gap: 6px; padding: 18px 22px; display: grid;
+      transition: border-radius var(--md-motion-spatial-fast), background-color var(--md-motion-effects-fast);
+    }
+    .sync-pad:active, .sync-pad.is-holding { background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary); border-radius: 44px; transition: none; }
+    .sync-pad small { font: var(--md-sys-typescale-label-small); letter-spacing: var(--md-sys-typescale-label-small-tracking); text-transform: uppercase; }
+    .sync-pad strong { font: var(--md-sys-typescale-headline-small); overflow-wrap: anywhere; }
+    .sync-dock__hint { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-small); }
+    .sync-dock__more summary { min-height: 44px; color: var(--md-sys-color-on-surface-variant); cursor: pointer; font: var(--md-sys-typescale-label-large); align-items: center; gap: 8px; list-style: none; display: flex; }
+    .sync-dock__shift { align-items: flex-end; gap: 8px; margin: 8px 0 16px; display: flex; }
+    .sync-dock__shift label { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-medium); flex: 1; gap: 4px; display: grid; }
+    .sync-dock__keys { font: var(--md-sys-typescale-body-small); grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; display: grid; }
+    .sync-dock__keys dd { color: var(--md-sys-color-on-surface-variant); }
+    kbd { background: var(--md-sys-color-surface-container-highest); text-align: center; border-radius: 8px; min-width: 28px; padding: 3px 8px; font: 600 .75rem / 1.4 ui-monospace, monospace; display: inline-block; }
+
+    /* Export Dialog */
+    .site-dialog { background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); border: 0; }
+    .site-dialog::backdrop { background: color-mix(in srgb, var(--md-sys-color-scrim) 78%, transparent); backdrop-filter: blur(4px); }
+    .export-dialog { border-radius: 32px 32px 12px; width: min(640px, 100% - 24px); max-height: min(900px, 100% - 24px); margin: auto; }
+    .export-dialog__inner { gap: 20px; padding: 24px; display: grid; }
+    .export-dialog__header { justify-content: space-between; align-items: center; display: flex; }
+    .export-dialog fieldset { border: 0; gap: 8px; display: grid; }
+    .export-dialog legend { color: var(--md-sys-color-primary); font: var(--md-sys-typescale-label-small); letter-spacing: var(--md-sys-typescale-label-small-tracking); text-transform: uppercase; margin-bottom: 8px; }
+    .export-format { background: var(--md-sys-color-surface-container-high); cursor: pointer; border-radius: 18px; align-items: flex-start; gap: 14px; padding: 12px 16px; display: flex; }
+    .export-format.is-selected { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+    .export-format input { width: 20px; height: 20px; accent-color: var(--md-sys-color-secondary); margin-top: 2px; }
+    .export-format > span { gap: 2px; display: grid; }
+    .export-format strong { font: var(--md-sys-typescale-title-small); }
+    .export-format strong + span { opacity: .78; font: var(--md-sys-typescale-body-small); }
+    .export-dialog__meta { grid-template-columns: 1fr 1fr; }
+    .export-dialog__meta legend { grid-column: 1 / -1; }
+    .export-dialog__meta label, .export-dialog__preview { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-medium); gap: 6px; display: grid; }
+    .export-dialog input[type="text"], .export-dialog textarea { border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface-container-lowest); width: 100%; color: var(--md-sys-color-on-surface); border-radius: 12px; padding: 10px 14px; }
+    .export-dialog textarea { resize: vertical; font: .8125rem / 1.5 ui-monospace, monospace; min-height: 150px; }
+    .export-dialog__actions { flex-wrap: wrap; justify-content: flex-end; gap: 8px; display: flex; }
+
+    @media (max-width: 1000px) { .sync-setup__steps { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .sync-workspace { display: block; }
+      .sync-lyrics { padding-bottom: 320px; }
+      .sync-dock { z-index: 10; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--md-sys-color-surface-container-high); border-radius: 28px 28px 0 0; gap: 10px; position: fixed; inset: auto 0 0; }
+      .sync-pad { min-height: 84px; padding: 12px 16px; }
+      .sync-tools { padding-left: 10px; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 28px, 1240px); }
+      .sync-setup__card { padding: 24px 20px; }
+      .export-dialog__meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div id="app">
+    <main id="main" class="sync">
+      <div class="container sync__inner">
+        <nav class="sync__nav" aria-label="Lyrics sync">
+          <a href="index.html" class="sync__brand">
+            <span>
+              <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M23 44V22.5c0-1.9 1.3-3.5 3.2-3.9l17-3.5c2.5-.5 4.8 1.4 4.8 4v18.4" stroke="#6ee7c8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M23 27.5l25-5" stroke="#f2c968" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="19" cy="44" r="6.5" fill="#6ee7c8"/>
+                <circle cx="44" cy="38" r="6.5" fill="#6ee7c8"/>
+              </svg>
+            </span>
+            NimbleTune
+          </a>
+          <div class="sync__nav-actions">
+            <button type="button" class="btn btn-outlined" id="btn-back-setup" hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">edit_note</span> Setup
+            </button>
+            <button type="button" class="btn btn-filled" id="btn-open-export" hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">download</span> Export
+            </button>
+            <a href="index.html" class="btn btn-outlined" id="btn-home-link">
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span> Home
+            </a>
+          </div>
+        </nav>
+
+        <!-- SETUP VIEW -->
+        <section class="sync-setup" id="sync-setup" aria-labelledby="sync-title">
+          <header class="sync-setup__hero">
+            <p class="section-label"><span class="material-symbols-rounded" aria-hidden="true">lyrics</span>Lyrics sync</p>
+            <h1 id="sync-title">Time every <span>line and word</span></h1>
+            <p>Drop in a song and its lyrics, tap along as it plays, and export for NimbleTune. Everything stays right in your browser and nothing gets uploaded.</p>
+          </header>
+
+          <div class="sync-setup__draft" id="draft-banner" hidden>
+            <span class="material-symbols-rounded" aria-hidden="true">restore</span>
+            <div>
+              <h2>Saved draft found</h2>
+              <p id="draft-summary">Resume where you left off in this browser.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-filled" id="btn-resume-draft">Resume</button>
+              <button type="button" class="btn btn-outlined" id="btn-discard-draft">Discard</button>
+            </div>
+          </div>
+
+          <div class="sync-setup__steps">
+            <article class="sync-setup__card sync-setup__card--audio">
+              <div class="sync-setup__step">
+                <span class="material-symbols-rounded" aria-hidden="true">audio_file</span>
+                <small>Step 1</small>
+              </div>
+              <h2>Song audio</h2>
+              <p>Pick any audio or video file your browser can play: MP3, M4A, FLAC, OGG, Opus, WAV, and more.</p>
+              <p class="sync-setup__file" id="audio-file-label" hidden></p>
+              <label class="btn btn-filled btn-lg sync-file">
+                <span class="material-symbols-rounded" aria-hidden="true">audio_file</span>Choose audio
+                <input type="file" id="audio-input" accept="audio/*,video/*" />
+              </label>
+            </article>
+
+            <article class="sync-setup__card sync-setup__card--lyrics">
+              <div class="sync-setup__step">
+                <span class="material-symbols-rounded" aria-hidden="true">lyrics</span>
+                <small>Step 2</small>
+              </div>
+              <h2>Lyrics</h2>
+              <label for="lyrics-textarea" class="sr-only">Lyrics text</label>
+              <textarea id="lyrics-textarea" rows="9" spellcheck="false" placeholder="Paste lyrics (one line per row), or open an LRC, Enhanced LRC, TTML, or plain text file."></textarea>
+              <div class="sync-setup__row">
+                <label class="btn btn-outlined sync-file">
+                  <span class="material-symbols-rounded" aria-hidden="true">upload_file</span>Open file
+                  <input type="file" id="lyrics-file-input" accept=".lrc,.elrc,.ttml,.xml,.txt,.json" />
+                </label>
+                <label for="format-select" class="sync-setup__format">
+                  <span>Format</span>
+                  <select id="format-select">
+                    <option value="auto" selected>Detect automatically</option>
+                    <option value="lrc">LRC / Enhanced LRC</option>
+                    <option value="ttml">TTML</option>
+                    <option value="plain">Plain text</option>
+                    <option value="json">NimbleTune JSON</option>
+                  </select>
+                </label>
+              </div>
+            </article>
+          </div>
+
+          <div class="sync-setup__start">
+            <button type="button" class="btn btn-filled btn-lg" id="btn-start-sync" disabled>
+              <span class="material-symbols-rounded" aria-hidden="true">touch_app</span>Start syncing
+            </button>
+            <p>Already timed? We’ll keep your existing timestamps so you can tweak them. You can also drag and drop files anywhere on this page.</p>
+          </div>
+        </section>
+
+        <!-- WORKSPACE VIEW -->
+        <section class="sync-workspace" id="sync-workspace" hidden>
+          <div class="sync-lyrics">
+            <header class="sync-lyrics__header">
+              <div>
+                <h1 id="ws-track-name">Lyrics timeline</h1>
+                <p id="ws-progress">0 / 0 lines timed</p>
+              </div>
+              <div class="sync-segmented" role="group" aria-label="Sync mode">
+                <button type="button" data-mode="line" aria-pressed="true">Line by line</button>
+                <button type="button" data-mode="word" aria-pressed="false">Word by word</button>
+                <button type="button" data-mode="preview" aria-pressed="false">Preview</button>
+              </div>
+            </header>
+
+            <div class="sync-tools" id="ws-tools">
+              <button type="button" class="sync-tool" id="tool-clear-line">
+                <span class="material-symbols-rounded" aria-hidden="true">backspace</span>Clear timestamp
+              </button>
+              <button type="button" class="sync-tool" id="tool-undo" disabled>
+                <span class="material-symbols-rounded" aria-hidden="true">undo</span>Undo
+              </button>
+              <button type="button" class="sync-tool" id="tool-prev-line">
+                <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>Previous
+              </button>
+              <button type="button" class="sync-tool" id="tool-next-line">
+                <span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span>Next
+              </button>
+            </div>
+
+            <ol class="sync-lyrics__list" id="lyrics-list"></ol>
+          </div>
+
+          <aside class="sync-dock" aria-label="Audio & timing controls">
+            <div class="sync-dock__audio" id="no-audio-banner" hidden>
+              <span>No audio loaded — timing runs against a live stopwatch or load an audio file.</span>
+              <label class="btn btn-tonal sync-file">
+                <span class="material-symbols-rounded" aria-hidden="true">audio_file</span>Load audio
+                <input type="file" id="dock-audio-input" accept="audio/*,video/*" />
+              </label>
+            </div>
+
+            <div class="sync-player">
+              <span class="sync-player__time" id="time-current">00:00.0</span>
+              <input type="range" class="sync-player__seek" id="seek-bar" min="0" max="100" step="0.05" value="0" aria-label="Seek audio" />
+              <span class="sync-player__time" id="time-total">00:00.0</span>
+            </div>
+
+            <div class="sync-transport">
+              <button type="button" class="icon-button" id="btn-back-5" aria-label="Back 5 seconds">
+                <span class="material-symbols-rounded" aria-hidden="true">replay_5</span>
+              </button>
+              <button type="button" class="icon-button sync-transport__play" id="btn-play-pause" aria-label="Play or pause">
+                <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
+              </button>
+              <button type="button" class="icon-button" id="btn-fwd-5" aria-label="Forward 5 seconds">
+                <span class="material-symbols-rounded" aria-hidden="true">forward_5</span>
+              </button>
+              <label class="sync-transport__rate" aria-label="Playback speed">
+                <span class="material-symbols-rounded" aria-hidden="true">speed</span>
+                <select id="rate-select">
+                  <option value="0.5">0.5×</option>
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1.0×</option>
+                  <option value="1.25">1.25×</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="button" class="sync-pad" id="sync-pad">
+              <small id="pad-label">Tap or press Space to time line</small>
+              <strong id="pad-preview">Ready</strong>
+            </button>
+            <p class="sync-dock__hint">Press <kbd>Space</kbd> to stamp the highlighted line (or word in Word mode).</p>
+
+            <details class="sync-dock__more">
+              <summary><span class="material-symbols-rounded" aria-hidden="true">tune</span>Timing offset &amp; shortcuts</summary>
+              <div class="sync-dock__shift">
+                <label>Shift all timestamps (ms)
+                  <input type="number" id="shift-ms" value="0" step="50" />
+                </label>
+                <button type="button" class="btn btn-outlined" id="btn-apply-shift">Apply</button>
+              </div>
+              <dl class="sync-dock__keys">
+                <dt><kbd>Space</kbd></dt><dd>Stamp current line / word</dd>
+                <dt><kbd>P</kbd></dt><dd>Play / Pause</dd>
+                <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Select previous / next line</dd>
+                <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Seek ±2 seconds</dd>
+                <dt><kbd>Backspace</kbd></dt><dd>Clear line timestamp</dd>
+              </dl>
+            </details>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- EXPORT DIALOG -->
+  <dialog id="export-dialog" class="site-dialog export-dialog" aria-labelledby="exp-title">
+    <div class="export-dialog__inner">
+      <div class="export-dialog__header">
+        <h2 id="exp-title">Export timed lyrics</h2>
+        <form method="dialog"><button class="icon-button" type="submit" aria-label="Close export"><span class="material-symbols-rounded" aria-hidden="true">close</span></button></form>
+      </div>
+
+      <fieldset id="exp-formats">
+        <legend>Format</legend>
+        <label class="export-format is-selected">
+          <input type="radio" name="exp-format" value="elrc" checked />
+          <span><strong>Enhanced LRC (.lrc)</strong><span>Includes word timestamps when timed word-by-word, compatible with NimbleTune.</span></span>
+        </label>
+        <label class="export-format">
+          <input type="radio" name="exp-format" value="lrc" />
+          <span><strong>Standard LRC (.lrc)</strong><span>Classic line-by-line timestamps supported almost everywhere.</span></span>
+        </label>
+        <label class="export-format">
+          <input type="radio" name="exp-format" value="ttml" />
+          <span><strong>TTML (.ttml)</strong><span>Rich XML timing format with line and word spans.</span></span>
+        </label>
+        <label class="export-format">
+          <input type="radio" name="exp-format" value="json" />
+          <span><strong>NimbleTune JSON (.json)</strong><span>Structured JSON with metadata, lines, and word timing arrays.</span></span>
+        </label>
+      </fieldset>
+
+      <fieldset class="export-dialog__meta">
+        <legend>Metadata (optional)</legend>
+        <label>Title <input type="text" id="meta-title" placeholder="Song title" /></label>
+        <label>Artist <input type="text" id="meta-artist" placeholder="Artist name" /></label>
+      </fieldset>
+
+      <label class="export-dialog__preview">
+        Preview
+        <textarea id="export-preview" readonly></textarea>
+      </label>
+
+      <div class="export-dialog__actions">
+        <button type="button" class="btn btn-outlined" id="btn-copy-export">
+          <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>Copy
+        </button>
+        <button type="button" class="btn btn-filled" id="btn-download-export">
+          <span class="material-symbols-rounded" aria-hidden="true">download</span>Download file
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <audio id="audio-el" hidden></audio>
+
+  <script>
+    (() => {
+      const DRAFT_KEY = "nimbletune_sync_draft_v1";
+      const audioEl = document.getElementById("audio-el");
+      const syncRoot = document.getElementById("main");
+      const setupSec = document.getElementById("sync-setup");
+      const workspaceSec = document.getElementById("sync-workspace");
+      const lyricsTextarea = document.getElementById("lyrics-textarea");
+      const formatSelect = document.getElementById("format-select");
+      const startBtn = document.getElementById("btn-start-sync");
+      const backSetupBtn = document.getElementById("btn-back-setup");
+      const openExportBtn = document.getElementById("btn-open-export");
+      const audioFileLabel = document.getElementById("audio-file-label");
+      const noAudioBanner = document.getElementById("no-audio-banner");
+      const lyricsList = document.getElementById("lyrics-list");
+      const wsProgress = document.getElementById("ws-progress");
+      const wsTrackName = document.getElementById("ws-track-name");
+      const timeCurrent = document.getElementById("time-current");
+      const timeTotal = document.getElementById("time-total");
+      const seekBar = document.getElementById("seek-bar");
+      const playPauseBtn = document.getElementById("btn-play-pause");
+      const rateSelect = document.getElementById("rate-select");
+      const syncPad = document.getElementById("sync-pad");
+      const padLabel = document.getElementById("pad-label");
+      const padPreview = document.getElementById("pad-preview");
+      const undoBtn = document.getElementById("tool-undo");
+      const exportDialog = document.getElementById("export-dialog");
+      const exportPreview = document.getElementById("export-preview");
+      const metaTitle = document.getElementById("meta-title");
+      const metaArtist = document.getElementById("meta-artist");
+
+      let state = {
+        mode: "line", // line | word | preview
+        lines: [],    // [{ time: number|null, text: string, words: [{ text, time: number|null, end: number|null }] }]
+        cursorLine: 0,
+        cursorWord: 0,
+        hasAudio: false,
+        trackName: "Lyrics timeline",
+        undoStack: [],
+        stopwatchStart: null,
+        stopwatchElapsed: 0,
+        stopwatchRunning: false
+      };
+
+      const fmtTime = (sec, dec = 2) => {
+        if (sec == null || Number.isNaN(sec)) return "--:--.--";
+        const s = Math.max(0, sec);
+        const m = Math.floor(s / 60);
+        const r = (s % 60).toFixed(dec).padStart(dec === 2 ? 5 : 4, "0");
+        return `${String(m).padStart(2, "0")}:${r}`;
+      };
+
+      const parseTimestamp = (str) => {
+        const m = str.match(/(\d+):(\d{2})(?:[.:](\d{1,3}))?/);
+        if (!m) return null;
+        const min = parseInt(m[1], 10);
+        const sec = parseInt(m[2], 10);
+        const frac = m[3] ? parseInt(m[3].padEnd(3, "0"), 10) / 1000 : 0;
+        return min * 60 + sec + frac;
+      };
+
+      const tokenizeWords = (text) =>
+        text.trim().split(/\s+/).filter(Boolean).map((w) => ({ text: w, time: null, end: null }));
+
+      const parseInputLyrics = (raw, format) => {
+        const text = raw.replace(/\r\n/g, "\n").trim();
+        if (!text) return [];
+        const linesOut = [];
+
+        if (format === "json" || (format === "auto" && text.startsWith("{"))) {
+          try {
+            const parsed = JSON.parse(text);
+            if (Array.isArray(parsed.lines)) {
+              return parsed.lines.map((l) => ({
+                time: typeof l.time === "number" ? l.time : null,
+                text: String(l.text || ""),
+                words: Array.isArray(l.words)
+                  ? l.words.map((w) => ({ text: String(w.text || w), time: w.time ?? null, end: w.end ?? null }))
+                  : tokenizeWords(String(l.text || ""))
+              }));
+            }
+          } catch {}
+        }
+
+        if (format === "ttml" || (format === "auto" && /<tt[\s>]|<p\b[^>]*begin=/i.test(text))) {
+          const doc = new DOMParser().parseFromString(text, "text/xml");
+          doc.querySelectorAll("p").forEach((p) => {
+            const t = parseTimestamp(p.getAttribute("begin") || "");
+            const spans = [...p.querySelectorAll("span")];
+            if (spans.length) {
+              const words = spans.map((sp) => ({
+                text: sp.textContent.trim(),
+                time: parseTimestamp(sp.getAttribute("begin") || ""),
+                end: parseTimestamp(sp.getAttribute("end") || "")
+              })).filter((w) => w.text);
+              linesOut.push({ time: t ?? words[0]?.time ?? null, text: words.map((w) => w.text).join(" "), words });
+            } else {
+              const clean = p.textContent.trim();
+              if (clean) linesOut.push({ time: t, text: clean, words: tokenizeWords(clean) });
+            }
+          });
+          if (linesOut.length) return linesOut;
+        }
+
+        const rawLines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+        rawLines.forEach((line) => {
+          const metaMatch = line.match(/^\[(ti|ar|al|by):(.*)\]$/i);
+          if (metaMatch) {
+            if (metaMatch[1].toLowerCase() === "ti" && !metaTitle.value) metaTitle.value = metaMatch[2].trim();
+            if (metaMatch[1].toLowerCase() === "ar" && !metaArtist.value) metaArtist.value = metaMatch[2].trim();
+            return;
+          }
+          const lineMatch = line.match(/^\[(\d+:\d{2}(?:[.:]\d{1,3})?)\](.*)$/);
+          if (lineMatch && (format === "auto" || format === "lrc")) {
+            const lTime = parseTimestamp(lineMatch[1]);
+            const body = lineMatch[2].trim();
+            const wordMatches = [...body.matchAll(/<(\d+:\d{2}(?:[.:]\d{1,3})?)>\s*([^<]+)/g)];
+            if (wordMatches.length) {
+              const words = wordMatches.map((wm) => ({
+                text: wm[2].trim(),
+                time: parseTimestamp(wm[1]),
+                end: null
+              }));
+              linesOut.push({ time: lTime, text: words.map((w) => w.text).join(" "), words });
+            } else {
+              linesOut.push({ time: lTime, text: body, words: tokenizeWords(body) });
+            }
+          } else {
+            const clean = line.replace(/^\[\d+:\d{2}(?:[.:]\d{1,3})?\]\s*/, "");
+            if (clean) linesOut.push({ time: null, text: clean, words: tokenizeWords(clean) });
+          }
+        });
+        return linesOut;
+      };
+
+      const currentTimeSec = () => {
+        if (state.hasAudio) return audioEl.currentTime || 0;
+        if (state.stopwatchRunning) {
+          return state.stopwatchElapsed + (performance.now() - state.stopwatchStart) / 1000;
+        }
+        return state.stopwatchElapsed;
+      };
+
+      const seekTo = (sec) => {
+        const clamped = Math.max(0, sec);
+        if (state.hasAudio) {
+          audioEl.currentTime = clamped;
+        } else {
+          state.stopwatchElapsed = clamped;
+          if (state.stopwatchRunning) state.stopwatchStart = performance.now();
+        }
+        updateClockUI();
+      };
+
+      const togglePlay = () => {
+        if (state.hasAudio) {
+          if (audioEl.paused) audioEl.play();
+          else audioEl.pause();
+        } else {
+          if (state.stopwatchRunning) {
+            state.stopwatchElapsed = currentTimeSec();
+            state.stopwatchRunning = false;
+          } else {
+            state.stopwatchStart = performance.now();
+            state.stopwatchRunning = true;
+          }
+          updatePlayIcon();
+        }
+      };
+
+      const updatePlayIcon = () => {
+        const playing = state.hasAudio ? !audioEl.paused : state.stopwatchRunning;
+        playPauseBtn.querySelector(".material-symbols-rounded").textContent = playing ? "pause" : "play_arrow";
+      };
+
+      const saveDraft = () => {
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({
+            lines: state.lines,
+            trackName: state.trackName,
+            title: metaTitle.value,
+            artist: metaArtist.value,
+            rawText: lyricsTextarea.value
+          }));
+        } catch {}
+      };
+
+      const pushUndo = () => {
+        state.undoStack.push(JSON.stringify(state.lines));
+        if (state.undoStack.length > 30) state.undoStack.shift();
+        undoBtn.disabled = false;
+      };
+
+      const renderLines = () => {
+        lyricsList.innerHTML = "";
+        const now = currentTimeSec();
+        let activeIdx = -1;
+        state.lines.forEach((l, i) => {
+          if (l.time != null && l.time <= now) activeIdx = i;
+        });
+
+        let timedCount = 0;
+        state.lines.forEach((line, idx) => {
+          if (line.time != null) timedCount++;
+          const li = document.createElement("li");
+          li.className = "sync-line";
+          if (idx === state.cursorLine && state.mode !== "preview") li.classList.add("sync-line--current");
+          if (idx === activeIdx) li.classList.add("sync-line--active");
+
+          const tBtn = document.createElement("button");
+          tBtn.type = "button";
+          tBtn.className = "sync-line__time";
+          tBtn.disabled = line.time == null;
+          tBtn.textContent = line.time != null ? fmtTime(line.time) : "--:--.--";
+          tBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (line.time != null) seekTo(line.time);
+            state.cursorLine = idx;
+            state.cursorWord = 0;
+            renderLines();
+          });
+
+          const body = document.createElement("div");
+          body.className = "sync-line__body";
+          const txt = document.createElement("div");
+          txt.className = "sync-line__text";
+
+          if (state.mode === "word") {
+            line.words.forEach((w, wIdx) => {
+              const span = document.createElement("span");
+              span.textContent = w.text;
+              if (w.time != null) span.className = "sync-word--done";
+              else if (idx === state.cursorLine && wIdx === state.cursorWord) span.className = "sync-word--next";
+              txt.appendChild(span);
+              if (wIdx < line.words.length - 1) txt.appendChild(document.createTextNode(" "));
+            });
+          } else {
+            txt.textContent = line.text;
+          }
+
+          body.appendChild(txt);
+          li.appendChild(tBtn);
+          li.appendChild(body);
+          li.addEventListener("click", () => {
+            state.cursorLine = idx;
+            state.cursorWord = 0;
+            renderLines();
+          });
+          lyricsList.appendChild(li);
+        });
+
+        wsProgress.textContent = `${timedCount} / ${state.lines.length} lines timed`;
+        updatePadUI();
+      };
+
+      const updatePadUI = () => {
+        const cur = state.lines[state.cursorLine];
+        if (!cur) {
+          padLabel.textContent = "All lines completed";
+          padPreview.textContent = "Ready to export";
+          return;
+        }
+        if (state.mode === "word") {
+          const w = cur.words[state.cursorWord];
+          padLabel.textContent = "Tap or press Space for next word";
+          padPreview.textContent = w ? w.text : cur.text;
+        } else {
+          padLabel.textContent = "Tap or press Space for next line";
+          padPreview.textContent = cur.text;
+        }
+      };
+
+      const stampSync = () => {
+        if (!state.lines.length || state.mode === "preview") return;
+        const cur = state.lines[state.cursorLine];
+        if (!cur) return;
+        pushUndo();
+        const t = Number(currentTimeSec().toFixed(2));
+
+        if (state.mode === "word") {
+          const w = cur.words[state.cursorWord];
+          if (w) {
+            if (cur.time == null || state.cursorWord === 0) cur.time = t;
+            w.time = t;
+            state.cursorWord++;
+            if (state.cursorWord >= cur.words.length) {
+              if (state.cursorLine < state.lines.length - 1) {
+                state.cursorLine++;
+                state.cursorWord = 0;
+              }
+            }
+          }
+        } else {
+          cur.time = t;
+          if (state.cursorLine < state.lines.length - 1) state.cursorLine++;
+        }
+
+        saveDraft();
+        renderLines();
+        const activeRow = lyricsList.children[state.cursorLine];
+        activeRow?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      };
+
+      const updateClockUI = () => {
+        const cur = currentTimeSec();
+        const dur = state.hasAudio && Number.isFinite(audioEl.duration) ? audioEl.duration : Math.max(cur + 30, 180);
+        timeCurrent.textContent = fmtTime(cur, 1);
+        timeTotal.textContent = state.hasAudio ? fmtTime(dur, 1) : "--:--.-";
+        seekBar.max = String(dur);
+        seekBar.value = String(cur);
+      };
+
+      setInterval(() => {
+        if (!workspaceSec.hidden) {
+          updateClockUI();
+          if (state.hasAudio ? !audioEl.paused : state.stopwatchRunning) {
+            const now = currentTimeSec();
+            let activeIdx = -1;
+            state.lines.forEach((l, i) => { if (l.time != null && l.time <= now) activeIdx = i; });
+            [...lyricsList.children].forEach((el, i) => el.classList.toggle("sync-line--active", i === activeIdx));
+          }
+        }
+      }, 100);
+
+      // File Loading
+      const loadAudioFile = (file) => {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        audioEl.src = url;
+        state.hasAudio = true;
+        state.trackName = file.name.replace(/\.[^.]+$/, "");
+        wsTrackName.textContent = state.trackName;
+        audioFileLabel.textContent = `Loaded: ${file.name}`;
+        audioFileLabel.hidden = false;
+        noAudioBanner.hidden = true;
+        if (!metaTitle.value) metaTitle.value = state.trackName;
+      };
+
+      const loadLyricsFile = async (file) => {
+        if (!file) return;
+        lyricsTextarea.value = await file.text();
+        startBtn.disabled = !lyricsTextarea.value.trim();
+      };
+
+      document.getElementById("audio-input").addEventListener("change", (e) => loadAudioFile(e.target.files[0]));
+      document.getElementById("dock-audio-input").addEventListener("change", (e) => loadAudioFile(e.target.files[0]));
+      document.getElementById("lyrics-file-input").addEventListener("change", (e) => loadLyricsFile(e.target.files[0]));
+      lyricsTextarea.addEventListener("input", () => { startBtn.disabled = !lyricsTextarea.value.trim(); });
+
+      // Drag and drop anywhere
+      ["dragenter", "dragover"].forEach((ev) => syncRoot.addEventListener(ev, (e) => { e.preventDefault(); syncRoot.classList.add("sync--dragging"); }));
+      ["dragleave", "drop"].forEach((ev) => syncRoot.addEventListener(ev, (e) => { e.preventDefault(); syncRoot.classList.remove("sync--dragging"); }));
+      syncRoot.addEventListener("drop", (e) => {
+        [...(e.dataTransfer?.files || [])].forEach((f) => {
+          if (f.type.startsWith("audio/") || f.type.startsWith("video/")) loadAudioFile(f);
+          else loadLyricsFile(f);
+        });
+      });
+
+      // Enter workspace
+      const enterWorkspace = (parsedLines) => {
+        state.lines = parsedLines;
+        state.cursorLine = 0;
+        state.cursorWord = 0;
+        setupSec.hidden = true;
+        workspaceSec.hidden = false;
+        backSetupBtn.hidden = false;
+        openExportBtn.hidden = false;
+        noAudioBanner.hidden = state.hasAudio;
+        renderLines();
+        updateClockUI();
+      };
+
+      startBtn.addEventListener("click", () => {
+        const parsed = parseInputLyrics(lyricsTextarea.value, formatSelect.value);
+        if (parsed.length) {
+          saveDraft();
+          enterWorkspace(parsed);
+        }
+      });
+
+      backSetupBtn.addEventListener("click", () => {
+        workspaceSec.hidden = true;
+        setupSec.hidden = false;
+        backSetupBtn.hidden = true;
+        openExportBtn.hidden = true;
+      });
+
+      // Draft restore
+      try {
+        const rawDraft = localStorage.getItem(DRAFT_KEY);
+        if (rawDraft) {
+          const d = JSON.parse(rawDraft);
+          if (Array.isArray(d.lines) && d.lines.length) {
+            document.getElementById("draft-banner").hidden = false;
+            document.getElementById("draft-summary").textContent = `${d.trackName || "Saved lyrics"} · ${d.lines.length} lines`;
+            document.getElementById("btn-resume-draft").addEventListener("click", () => {
+              state.trackName = d.trackName || "Lyrics timeline";
+              wsTrackName.textContent = state.trackName;
+              metaTitle.value = d.title || "";
+              metaArtist.value = d.artist || "";
+              lyricsTextarea.value = d.rawText || "";
+              startBtn.disabled = false;
+              enterWorkspace(d.lines);
+            });
+            document.getElementById("btn-discard-draft").addEventListener("click", () => {
+              localStorage.removeItem(DRAFT_KEY);
+              document.getElementById("draft-banner").hidden = true;
+            });
+          }
+        }
+      } catch {}
+
+      // Workspace controls
+      document.querySelectorAll(".sync-segmented button").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.mode = b.dataset.mode;
+          document.querySelectorAll(".sync-segmented button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          renderLines();
+        });
+      });
+
+      syncPad.addEventListener("click", stampSync);
+      playPauseBtn.addEventListener("click", togglePlay);
+      audioEl.addEventListener("play", updatePlayIcon);
+      audioEl.addEventListener("pause", updatePlayIcon);
+      seekBar.addEventListener("input", () => seekTo(parseFloat(seekBar.value)));
+      document.getElementById("btn-back-5").addEventListener("click", () => seekTo(currentTimeSec() - 5));
+      document.getElementById("btn-fwd-5").addEventListener("click", () => seekTo(currentTimeSec() + 5));
+      rateSelect.addEventListener("change", () => { audioEl.playbackRate = parseFloat(rateSelect.value); });
+
+      document.getElementById("tool-clear-line").addEventListener("click", () => {
+        const cur = state.lines[state.cursorLine];
+        if (!cur) return;
+        pushUndo();
+        cur.time = null;
+        cur.words.forEach((w) => { w.time = null; });
+        state.cursorWord = 0;
+        saveDraft();
+        renderLines();
+      });
+
+      undoBtn.addEventListener("click", () => {
+        const prev = state.undoStack.pop();
+        if (prev) {
+          state.lines = JSON.parse(prev);
+          undoBtn.disabled = state.undoStack.length === 0;
+          saveDraft();
+          renderLines();
+        }
+      });
+
+      document.getElementById("tool-prev-line").addEventListener("click", () => {
+        state.cursorLine = Math.max(0, state.cursorLine - 1);
+        state.cursorWord = 0;
+        renderLines();
+      });
+
+      document.getElementById("tool-next-line").addEventListener("click", () => {
+        state.cursorLine = Math.min(state.lines.length - 1, state.cursorLine + 1);
+        state.cursorWord = 0;
+        renderLines();
+      });
+
+      document.getElementById("btn-apply-shift").addEventListener("click", () => {
+        const ms = parseFloat(document.getElementById("shift-ms").value) || 0;
+        if (!ms) return;
+        pushUndo();
+        const delta = ms / 1000;
+        state.lines.forEach((l) => {
+          if (l.time != null) l.time = Math.max(0, Number((l.time + delta).toFixed(2)));
+          l.words.forEach((w) => { if (w.time != null) w.time = Math.max(0, Number((w.time + delta).toFixed(2))); });
+        });
+        saveDraft();
+        renderLines();
+      });
+
+      // Keyboard shortcuts inside workspace
+      window.addEventListener("keydown", (e) => {
+        if (workspaceSec.hidden || exportDialog.open) return;
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+        if (e.code === "Space") { e.preventDefault(); stampSync(); }
+        else if (e.key.toLowerCase() === "p") { e.preventDefault(); togglePlay(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); document.getElementById("tool-prev-line").click(); }
+        else if (e.key === "ArrowDown") { e.preventDefault(); document.getElementById("tool-next-line").click(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); seekTo(currentTimeSec() - 2); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); seekTo(currentTimeSec() + 2); }
+        else if (e.key === "Backspace") { e.preventDefault(); document.getElementById("tool-clear-line").click(); }
+      });
+
+      // Export builder
+      const buildExport = () => {
+        const fmt = document.querySelector('input[name="exp-format"]:checked').value;
+        const title = metaTitle.value.trim();
+        const artist = metaArtist.value.trim();
+
+        if (fmt === "json") {
+          return JSON.stringify({ title, artist, generator: "NimbleTune Lyrics Sync", lines: state.lines }, null, 2);
+        }
+
+        if (fmt === "ttml") {
+          const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          const body = state.lines.map((l) => {
+            const begin = fmtTime(l.time ?? 0);
+            const hasWords = l.words.some((w) => w.time != null);
+            const inner = hasWords
+              ? l.words.map((w) => `<span begin="${fmtTime(w.time ?? l.time ?? 0)}">${esc(w.text)}</span>`).join(" ")
+              : esc(l.text);
+            return `      <p begin="${begin}">${inner}</p>`;
+          }).join("\n");
+          return `<?xml version="1.0" encoding="UTF-8"?>\n<tt xmlns="http://www.w3.org/ns/ttml">\n  <body>\n    <div>\n${body}\n    </div>\n  </body>\n</tt>`;
+        }
+
+        const header = [];
+        if (title) header.push(`[ti:${title}]`);
+        if (artist) header.push(`[ar:${artist}]`);
+        const rows = state.lines.map((l) => {
+          const ts = `[${fmtTime(l.time ?? 0)}]`;
+          if (fmt === "elrc" && l.words.some((w) => w.time != null)) {
+            const wStr = l.words.map((w) => `<${fmtTime(w.time ?? l.time ?? 0)}> ${w.text}`).join(" ");
+            return `${ts}${wStr}`;
+          }
+          return `${ts}${l.text}`;
+        });
+        return [...header, ...rows].join("\n");
+      };
+
+      const refreshExportPreview = () => { exportPreview.value = buildExport(); };
+
+      openExportBtn.addEventListener("click", () => {
+        refreshExportPreview();
+        exportDialog.showModal();
+      });
+
+      document.querySelectorAll('input[name="exp-format"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          document.querySelectorAll(".export-format").forEach((lbl) => lbl.classList.toggle("is-selected", lbl.querySelector("input").checked));
+          refreshExportPreview();
+        });
+      });
+      metaTitle.addEventListener("input", refreshExportPreview);
+      metaArtist.addEventListener("input", refreshExportPreview);
+
+      document.getElementById("btn-copy-export").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(exportPreview.value);
+        const btn = document.getElementById("btn-copy-export");
+        btn.lastChild.textContent = "Copied!";
+        setTimeout(() => { btn.lastChild.textContent = "Copy"; }, 1400);
+      });
+
+      document.getElementById("btn-download-export").addEventListener("click", () => {
+        const fmt = document.querySelector('input[name="exp-format"]:checked').value;
+        const ext = fmt === "ttml" ? "ttml" : fmt === "json" ? "json" : "lrc";
+        const base = (metaTitle.value.trim() || state.trackName || "lyrics").replace(/[^\w.-]+/g, "_");
+        const blob = new Blob([exportPreview.value], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${base}.${ext}`;
+        a.click();
+      });
+
+      exportDialog.addEventListener("click", (e) => { if (e.target === exportDialog) exportDialog.close(); });
+    })();
+  </script>
+</body>
+</html>
